@@ -1,9 +1,47 @@
 - content_for :title, "#{@creation.title} — LE BULBE"
 
-h1 class="text-3xl font-bold text-green-700" = @creation.title
+div style="--creation-primary: #{@creation.primary_color.presence || '#2f6f4f'}; --creation-secondary: #{@creation.secondary_color.presence || '#f5f5f0'};"
+  - if @creation.banner.attached?
+    = image_tag @creation.banner.variant(resize_to_limit: [ 1200, 300 ]), loading: "lazy", class: "mb-4 h-40 w-full rounded-lg object-cover sm:h-56"
 
-p class="mt-4 text-gray-600"
-  = @creation.description
+  div class="mb-6 flex items-center gap-4"
+    - if @creation.logo.attached?
+      = image_tag @creation.logo.variant(resize_to_limit: [ 160, 160 ]), loading: "lazy", class: "h-16 w-16 rounded-full object-cover"
+    - elsif @creation.avatar.attached?
+      = image_tag @creation.avatar.variant(resize_to_limit: [ 160, 160 ]), loading: "lazy", class: "h-16 w-16 rounded-full object-cover"
+    div
+      h1 class="text-3xl font-bold" style="color: var(--creation-primary);" = @creation.title
+      - if @creation.description.present?
+        p class="mt-1 text-gray-600" = @creation.description
 
-p class="mt-8 text-sm text-gray-400"
-  | Page Création — mise en page complète à venir (univers personnalisé, playlists, liens, dons).
+  - if @social_links.any? || @donation_widgets.any?
+    div class="mb-8 flex flex-wrap gap-2 text-sm font-medium"
+      - @social_links.each do |social_link|
+        = link_to social_link.label.presence || t("lebulbe.social_link_kinds.#{social_link.kind}"), social_link.url, target: "_blank", rel: "noopener", class: "rounded-md border border-gray-300 px-3 py-1.5 hover:bg-gray-50"
+      - @donation_widgets.each do |donation_widget|
+        = link_to donation_widget.label, donation_widget.url, target: "_blank", rel: "noopener", class: "rounded-md px-3 py-1.5 text-white", style: "background-color: var(--creation-primary);"
+
+  - if @public_playlists.size == 1
+    - playlist_items = @public_playlists.first.playlist_items.sort_by(&:position)
+    - if playlist_items.any?
+      div class="flex flex-wrap gap-4"
+        - playlist_items.each do |playlist_item|
+          = render "shared/content_card", content: playlist_item.content, watch_progresses: @watch_progresses
+    - else
+      p class="text-gray-500" Aucun contenu publié pour le moment.
+  - elsif @public_playlists.any?
+    - @public_playlists.each do |playlist|
+      - playlist_items = playlist.playlist_items.sort_by(&:position)
+      - if playlist_items.any?
+        section class="mb-10"
+          h2 class="mb-4 text-lg font-semibold text-gray-800" = playlist.title
+          div class="flex flex-wrap gap-4"
+            - playlist_items.each do |playlist_item|
+              = render "shared/content_card", content: playlist_item.content, watch_progresses: @watch_progresses
+  - else
+    - if @published_contents.any?
+      div class="flex flex-wrap gap-4"
+        - @published_contents.each do |content|
+          = render "shared/content_card", content: content, watch_progresses: @watch_progresses
+    - else
+      p class="text-gray-500" Aucun contenu publié pour le moment.
