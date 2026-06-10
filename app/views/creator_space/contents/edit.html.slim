@@ -1,0 +1,33 @@
+- content_for :title, "Modifier #{@content.title} — LE BULBE"
+
+= render "creator_space/nav"
+
+div class="mb-6 flex items-center justify-between"
+  h1 class="text-2xl font-bold text-green-700" = @content.title
+  span class="rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-700"
+    = t("lebulbe.content_statuses.#{@content.status}")
+
+- if @content.uploading?
+  div class="mb-8 rounded-md border border-gray-200 p-4" data-controller="uploader" data-uploader-token-value=@upload_token data-uploader-video-id-value=@content.api_video_id data-uploader-callback-url-value=uploaded_creator_space_content_path(@content)
+    p class="mb-2 text-sm text-gray-600" Sélectionnez le fichier vidéo à envoyer.
+    input type="file" accept="video/*" data-uploader-target="input" data-action="change->uploader#upload" class="block text-sm"
+    div class="mt-3 hidden" data-uploader-target="progressContainer"
+      div class="h-2 w-full rounded-full bg-gray-200"
+        div class="h-2 rounded-full bg-green-700" data-uploader-target="progressBar" style="width: 0%"
+      p class="mt-1 text-xs text-gray-500" data-uploader-target="status"
+- elsif @content.processing?
+  p class="mb-8 text-sm text-gray-500" La vidéo est en cours de traitement par api.video. Cette page se mettra à jour automatiquement une fois prête.
+
+= simple_form_for @content, url: creator_space_content_path(@content), method: :patch do |f|
+  = f.error_notification
+
+  = render "metadata_fields", f: f, thematiques: @thematiques
+
+  - if @content.thumbnail.attached?
+    div class="mb-4"
+      = image_tag @content.thumbnail, class: "h-24 rounded-md object-cover"
+
+  = f.input :thumbnail, as: :file, wrapper_html: { class: "mb-4" }, label_html: { class: "block text-sm font-medium text-gray-700 mb-1" }
+
+  div class="mt-4"
+    = f.button :submit, "Enregistrer", class: "rounded-md bg-green-700 px-4 py-2 text-sm font-medium text-white hover:bg-green-800"

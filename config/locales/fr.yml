@@ -6,6 +6,12 @@ fr:
       admin: "Administrateur"
     creator_space:
       access_denied: "Cette section est réservée aux créateurs."
+    content_statuses:
+      uploading: "En attente d'envoi"
+      processing: "En cours de traitement"
+      ready: "Prêt à publier"
+      published: "Publié"
+      disabled: "Dépublié"
   activerecord:
     models:
       user:
@@ -50,3 +56,15 @@ fr:
           attributes:
             status:
               invalid_transition: "ne peut pas passer de « %{from} » à « %{to} »"
+  creator_space:
+    contents:
+      create:
+        success: "Le contenu a été créé. Vous pouvez maintenant envoyer la vidéo."
+      update:
+        success: "Le contenu a été mis à jour."
+      destroy:
+        success: "Le contenu a été supprimé."
+      publish:
+        success: "Le contenu a été publié."
+      unpublish:
+        success: "Le contenu a été dépublié."
