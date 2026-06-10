@@ -15,9 +15,4 @@ section
   - else
     div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"
       - @creations.each do |creation|
-        = link_to creation_path(creation.slug), class: "block text-center" do
-          - if creation.avatar.attached?
-            = image_tag creation.avatar.variant(resize_to_limit: [ 160, 160 ]), loading: "lazy", class: "mx-auto h-20 w-20 rounded-full object-cover"
-          - else
-            div class="mx-auto h-20 w-20 rounded-full bg-gray-100"
-          p class="mt-2 truncate text-sm font-medium text-gray-800" = creation.title
+        = render "shared/creator_card", creation: creation

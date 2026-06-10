@@ -28,7 +28,7 @@ Ce que LE BULBE **n'est pas** : un réseau social. Pas de likes, pas de recomman
 | Langue | Français uniquement (pas de couche i18n) | Validé |
 | CSS | Tailwind via `tailwindcss-rails` | Hypothèse (facile à changer) |
 | Backoffice admin | Contrôleurs/vues Rails « maison » sous `/admin` (pas d'Avo/Administrate — sobriété, pas de dépendance superflue) | Hypothèse |
-| Recherche | Full-text sqlite  | Hypothèse |
+| Recherche | `LIKE` sur titres/descriptifs (contenus + créations), pas de FTS5 | Validé (MVP, remplaçable) |
 | Analytics | Compteur de vues interne minimal ; Matomo en v2 | Hypothèse |
 | Reprise de lecture | Utilisateurs connectés uniquement (anonymes en v2) | Hypothèse |
 | Déploiement | Kamal sur VPS OVHcloud | Hypothèse |
