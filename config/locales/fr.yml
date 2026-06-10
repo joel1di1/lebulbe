@@ -1,0 +1,44 @@
+fr:
+  activerecord:
+    models:
+      user:
+        one: "Utilisateur"
+        other: "Utilisateurs"
+      creation:
+        one: "Création"
+        other: "Créations"
+      content:
+        one: "Contenu"
+        other: "Contenus"
+      thematique:
+        one: "Thématique"
+        other: "Thématiques"
+      playlist:
+        one: "Playlist"
+        other: "Playlists"
+    attributes:
+      user:
+        email: "Adresse e-mail"
+        password: "Mot de passe"
+        username: "Identifiant"
+        role: "Rôle"
+      creation:
+        title: "Titre"
+        description: "Descriptif"
+        slug: "Slug"
+      content:
+        title: "Titre"
+        description: "Descriptif"
+        slug: "Slug"
+        status: "Statut"
+        thematiques: "Thématiques"
+    errors:
+      models:
+        user:
+          attributes:
+            username:
+              invalid_username: "ne doit contenir que des lettres minuscules, chiffres, tirets et underscores"
+        content:
+          attributes:
+            status:
+              invalid_transition: "ne peut pas passer de « %{from} » à « %{to} »"

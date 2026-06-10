@@ -17,19 +17,19 @@
 
 ## M1 — Modèle de données & rôles
 
-- [ ] Migration + modèle `User` : Devise, `username` (slug unique), `role` enum (`user`/`creator`/`admin`), avatar + bannière (Active Storage)
-- [ ] Migration + modèle `Creation` : 1:1 avec User créateur, titre, descriptif, slug, `published_at`, bannière/logo/avatar, coloris, liens sociaux (bluesky/linkedin/mastodon/instagram/facebook)
-- [ ] Migration + modèle `SocialLink` (websites/autres liens 0-n sur Creation)
-- [ ] Migration + modèle `DonationWidget` (label, url, position)
-- [ ] Migration + modèle `Content` : `api_video_id`, titre, descriptif, slug, durée, vignette, `status` enum (`uploading`/`processing`/`ready`/`published`/`disabled`), `published_at`, `views_count`
-- [ ] Migration + modèle `Thematique` + association n-n avec Content (héritage des thématiques par défaut de la Création à la création du contenu)
-- [ ] Migrations + modèles `Playlist` / `PlaylistItem` (visibilité publique/privée, position)
-- [ ] Migration + modèle `WatchProgress` (unique par user+content, position en secondes)
-- [ ] Migrations + modèles `Rail` / `RailItem` (référence polymorphe Content/Playlist, positions)
-- [ ] Migration + modèle `AdminActionLog` (admin, action, cible polymorphe)
+- [x] Migration + modèle `User` : Devise, `username` (slug unique), `role` enum (`user`/`creator`/`admin`), avatar + bannière (Active Storage)
+- [x] Migration + modèle `Creation` : 1:1 avec User créateur, titre, descriptif, slug, `published_at`, bannière/logo/avatar, coloris, liens sociaux (bluesky/linkedin/mastodon/instagram/facebook)
+- [x] Migration + modèle `SocialLink` (websites/autres liens 0-n sur Creation)
+- [x] Migration + modèle `DonationWidget` (label, url, position)
+- [x] Migration + modèle `Content` : `api_video_id`, titre, descriptif, slug, durée, vignette, `status` enum (`uploading`/`processing`/`ready`/`published`/`disabled`), `published_at`, `views_count`
+- [x] Migration + modèle `Thematique` + association n-n avec Content (héritage des thématiques par défaut de la Création à la création du contenu)
+- [x] Migrations + modèles `Playlist` / `PlaylistItem` (visibilité publique/privée, position)
+- [x] Migration + modèle `WatchProgress` (unique par user+content, position en secondes)
+- [x] Migrations + modèles `Rail` / `RailItem` (référence polymorphe Content/Playlist, positions)
+- [x] Migration + modèle `AdminActionLog` (admin, action, cible polymorphe)
 - [ ] Routing : `/:username`, `/c/:slug`, `/c/:slug/:content_slug` ; redirection profil créateur → page Création
 - [ ] Seeds : 9 thématiques initiales (Alimentation, Énergie, Habitat, Mobilité, Nature & biodiversité, Économie & travail, Société, Cuisine, Voyages) + données de démo (admin, créateurs, contenus factices, rails)
-- [ ] Tests modèles (validations, workflow de statut, unicités, héritage thématiques)
+- [x] Tests modèles (validations, workflow de statut, unicités, héritage thématiques)
 
 ## M2 — Intégration api.video
 
