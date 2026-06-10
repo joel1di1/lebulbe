@@ -7,7 +7,8 @@ class User < ApplicationRecord
   # Top-level URL segments already routed to (static pages, mounted engines,
   # devise) — kept out of usernames so /:username never shadows them.
   RESERVED_USERNAMES = %w[
-    concept evenements mentions-legales confidentialite recherche
+    concept evenements mentions-legales confidentialite recherche surprends-moi
+    espace-createur mes-playlists
     c users admin up rails cable assets
   ].freeze
 

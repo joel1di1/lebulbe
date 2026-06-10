@@ -1,0 +1,4 @@
+nav class="mb-6 flex flex-wrap gap-2 text-sm font-medium"
+  = link_to "Mes contenus", creator_space_contents_path, class: "rounded-md border border-gray-300 px-3 py-1.5 hover:bg-gray-50 #{'bg-green-700 text-white border-green-700' if current_page?(creator_space_contents_path)}"
+  = link_to "Mon univers", edit_creator_space_creation_path, class: "rounded-md border border-gray-300 px-3 py-1.5 hover:bg-gray-50 #{'bg-green-700 text-white border-green-700' if current_page?(edit_creator_space_creation_path)}"
+  = link_to "Tableau de bord", creator_space_dashboard_path, class: "rounded-md border border-gray-300 px-3 py-1.5 hover:bg-gray-50 #{'bg-green-700 text-white border-green-700' if current_page?(creator_space_dashboard_path)}"

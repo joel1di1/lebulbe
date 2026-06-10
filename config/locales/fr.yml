@@ -4,6 +4,8 @@ fr:
       user: "Utilisateur enregistré"
       creator: "Créateur"
       admin: "Administrateur"
+    creator_space:
+      access_denied: "Cette section est réservée aux créateurs."
   activerecord:
     models:
       user:

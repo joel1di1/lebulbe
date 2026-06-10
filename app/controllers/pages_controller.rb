@@ -13,8 +13,4 @@ class PagesController < ApplicationController
 
   def confidentialite
   end
-
-  def recherche
-    @query = params[:q]
-  end
 end

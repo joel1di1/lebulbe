@@ -16,7 +16,47 @@ Rails.application.routes.draw do
   get "evenements", to: "pages#evenements"
   get "mentions-legales", to: "pages#mentions_legales"
   get "confidentialite", to: "pages#confidentialite"
-  get "recherche", to: "pages#recherche"
+  get "recherche", to: "search#index", as: :recherche
+  get "surprends-moi", to: "discovery#surprise", as: :surprise
+
+  authenticate :user, ->(u) { u.creator? } do
+    scope "espace-createur", as: :creator_space do
+      resource :creation, only: [ :edit, :update ], controller: "creator_space/creations"
+
+      resources :social_links, only: [ :create, :destroy ], controller: "creator_space/social_links" do
+        member do
+          patch :move_up
+          patch :move_down
+        end
+      end
+
+      resources :donation_widgets, except: [ :show, :index ], controller: "creator_space/donation_widgets" do
+        member do
+          patch :move_up
+          patch :move_down
+        end
+      end
+
+      resources :contents, controller: "creator_space/contents" do
+        member do
+          patch :publish
+          patch :unpublish
+          patch :uploaded
+        end
+      end
+
+      resource :dashboard, only: [ :show ], controller: "creator_space/dashboard"
+    end
+  end
+
+  resources :playlists, path: "mes-playlists" do
+    resources :playlist_items, only: [ :create, :destroy ], path: "contenus" do
+      member do
+        patch :move_up
+        patch :move_down
+      end
+    end
+  end
 
   # Defines the root path route ("/")
   root "pages#home"
