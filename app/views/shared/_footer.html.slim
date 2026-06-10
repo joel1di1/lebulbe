@@ -1,0 +1,11 @@
+- social_links = { "Bluesky" => Rails.application.config_for(:social_links).bluesky_url, "Mastodon" => Rails.application.config_for(:social_links).mastodon_url, "Instagram" => Rails.application.config_for(:social_links).instagram_url, "LinkedIn" => Rails.application.config_for(:social_links).linkedin_url, "Facebook" => Rails.application.config_for(:social_links).facebook_url, "YouTube" => Rails.application.config_for(:social_links).youtube_url }.compact_blank
+
+footer class="bg-gray-50 border-t border-gray-200 mt-12"
+  div class="container mx-auto px-5 py-8 flex flex-wrap items-center justify-between gap-4 text-sm text-gray-600"
+    div class="flex flex-wrap gap-4"
+      - social_links.each do |name, url|
+        = link_to name, url, class: "hover:text-green-700", target: "_blank", rel: "noopener"
+
+    div class="flex flex-wrap gap-4"
+      = link_to "Mentions légales", mentions_legales_path, class: "hover:text-green-700"
+      = link_to "Politique de confidentialité", confidentialite_path, class: "hover:text-green-700"

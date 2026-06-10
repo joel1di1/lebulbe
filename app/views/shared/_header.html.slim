@@ -1,0 +1,27 @@
+header class="bg-white border-b border-gray-200"
+  div class="container mx-auto px-5 py-4 flex flex-wrap items-center justify-between gap-4"
+    = link_to root_path, class: "text-2xl font-bold text-green-700" do
+      | LE BULBE
+
+    nav class="flex items-center gap-4 text-sm font-medium text-gray-700"
+      = link_to "Concept", concept_path, class: "hover:text-green-700"
+      = link_to "Événements", evenements_path, class: "hover:text-green-700"
+
+    = form_with url: recherche_path, method: :get, class: "flex-1 max-w-xs" do |form|
+      = form.search_field :q, value: params[:q], placeholder: "Rechercher…", class: "w-full rounded-md border border-gray-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-600"
+
+    div class="relative"
+      - if user_signed_in?
+        details class="relative"
+          summary class="cursor-pointer list-none rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
+            | Mon compte
+          div class="absolute right-0 mt-2 w-48 rounded-md border border-gray-200 bg-white py-1 shadow-lg"
+            = link_to "Mon profil", edit_user_registration_path, class: "block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
+            = button_to "Déconnexion", destroy_user_session_path, method: :delete, class: "block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
+      - else
+        details class="relative"
+          summary class="cursor-pointer list-none rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
+            | Compte
+          div class="absolute right-0 mt-2 w-48 rounded-md border border-gray-200 bg-white py-1 shadow-lg"
+            = link_to "Connexion", new_user_session_path, class: "block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
+            = link_to "Inscription", new_user_registration_path, class: "block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"

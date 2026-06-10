@@ -1,0 +1,16 @@
+default: &default
+  bluesky_url:
+  mastodon_url:
+  instagram_url:
+  linkedin_url:
+  facebook_url:
+  youtube_url:
+
+development:
+  <<: *default
+
+test:
+  <<: *default
+
+production:
+  <<: *default

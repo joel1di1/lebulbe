@@ -1,0 +1,10 @@
+- content_for :title, "Recherche — LE BULBE"
+
+h1 class="text-3xl font-bold text-green-700" Recherche
+
+- if @query.present?
+  p class="mt-4 text-gray-600"
+    | La recherche n'est pas encore disponible. Vous avez cherché : « #{@query} ».
+- else
+  p class="mt-4 text-gray-600"
+    | La recherche sera bientôt disponible.
