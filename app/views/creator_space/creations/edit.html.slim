@@ -14,17 +14,17 @@ section class="mb-10"
       div
         label class="block text-sm font-medium text-gray-700 mb-1" Bannière
         - if @creation.banner.attached?
-          = image_tag @creation.banner, class: "mb-2 h-16 w-full rounded-md object-cover"
+          = image_tag @creation.banner.variant(resize_to_limit: [ 1200, 300 ]), class: "mb-2 h-16 w-full rounded-md object-cover"
         = f.input :banner, as: :file, label: false, wrapper_html: { class: "mb-0" }
       div
         label class="block text-sm font-medium text-gray-700 mb-1" Logo
         - if @creation.logo.attached?
-          = image_tag @creation.logo, class: "mb-2 h-16 w-16 rounded-md object-cover"
+          = image_tag @creation.logo.variant(resize_to_limit: [ 160, 160 ]), class: "mb-2 h-16 w-16 rounded-md object-cover"
         = f.input :logo, as: :file, label: false, wrapper_html: { class: "mb-0" }
       div
         label class="block text-sm font-medium text-gray-700 mb-1" Avatar
         - if @creation.avatar.attached?
-          = image_tag @creation.avatar, class: "mb-2 h-16 w-16 rounded-full object-cover"
+          = image_tag @creation.avatar.variant(resize_to_limit: [ 160, 160 ]), class: "mb-2 h-16 w-16 rounded-full object-cover"
         = f.input :avatar, as: :file, label: false, wrapper_html: { class: "mb-0" }
 
     div class="grid gap-4 sm:grid-cols-2 mb-4"
