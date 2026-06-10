@@ -1,0 +1,27 @@
+- content_for :title, "#{@playlist.title} — Mes playlists — LE BULBE"
+
+h1 class="text-2xl font-bold text-green-700 mb-6" Modifier la playlist
+
+section class="mb-10"
+  = render "form", playlist: @playlist, url: playlist_path(@playlist)
+
+section
+  h2 class="text-lg font-semibold text-gray-800 mb-4" Contenus de la playlist
+
+  - if @playlist.playlist_items.empty?
+    p class="mb-4 text-gray-500" Cette playlist ne contient aucun contenu pour le moment.
+  - else
+    ul class="mb-4 divide-y divide-gray-100 rounded-md border border-gray-200"
+      - @playlist.playlist_items.order(:position, :id).each do |playlist_item|
+        li class="flex items-center justify-between gap-4 px-4 py-2 text-sm"
+          span class="font-medium text-gray-800" = playlist_item.content.title
+          div class="flex items-center gap-1"
+            = button_to "↑", move_up_playlist_playlist_item_path(@playlist, playlist_item), method: :patch, class: "rounded-md border border-gray-300 px-2 py-1 hover:bg-gray-50"
+            = button_to "↓", move_down_playlist_playlist_item_path(@playlist, playlist_item), method: :patch, class: "rounded-md border border-gray-300 px-2 py-1 hover:bg-gray-50"
+            = button_to "Retirer", playlist_playlist_item_path(@playlist, playlist_item), method: :delete, data: { turbo_confirm: "Retirer ce contenu de la playlist ?" }, class: "rounded-md border border-red-300 px-2 py-1 text-red-700 hover:bg-red-50"
+
+  - if @available_contents.any?
+    = simple_form_for PlaylistItem.new, url: playlist_playlist_items_path(@playlist) do |f|
+      div class="grid gap-4 sm:grid-cols-4 items-end"
+        = f.input :content_id, collection: @available_contents, label_method: :title, value_method: :id, label: "Contenu", wrapper_html: { class: "mb-0 sm:col-span-3" }, label_html: { class: "block text-sm font-medium text-gray-700 mb-1" }
+        = f.button :submit, "Ajouter", class: "rounded-md bg-green-700 px-4 py-2 text-sm font-medium text-white hover:bg-green-800"

@@ -15,6 +15,9 @@ fr:
     social_link_kinds:
       website: "Site web"
       other: "Autre lien"
+    playlist_visibilities:
+      public: "Publique"
+      private: "Privée"
   activerecord:
     models:
       user:
@@ -48,6 +51,9 @@ fr:
         slug: "Slug"
         status: "Statut"
         thematiques: "Thématiques"
+      playlist:
+        title: "Titre"
+        visibility: "Visibilité"
     errors:
       models:
         user:
@@ -86,3 +92,15 @@ fr:
         success: "Le widget de don a été mis à jour."
       destroy:
         success: "Le widget de don a été supprimé."
+  playlists:
+    create:
+      success: "La playlist a été créée."
+    update:
+      success: "La playlist a été mise à jour."
+    destroy:
+      success: "La playlist a été supprimée."
+  playlist_items:
+    create:
+      success: "Le contenu a été ajouté à la playlist."
+    destroy:
+      success: "Le contenu a été retiré de la playlist."
