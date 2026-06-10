@@ -134,6 +134,7 @@ RSpec.describe Content, type: :model do
   describe "#mark_ready_from_api_video!" do
     let(:video_data) do
       {
+        "playable" => true,
         "duration" => 321,
         "assets" => {
           "hls" => "https://vod.api.video/vi-123/hls/manifest.m3u8",
@@ -163,7 +164,7 @@ RSpec.describe Content, type: :model do
       content.save!
       content.update!(status: "processing")
 
-      expect(content.mark_ready_from_api_video!({ "assets" => {} })).to be(false)
+      expect(content.mark_ready_from_api_video!({ "playable" => false, "assets" => {} })).to be(false)
       expect(content).to be_processing
     end
   end

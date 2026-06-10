@@ -26,9 +26,17 @@ class VideoProvider
     request(:post, "/upload-tokens", body: { videoId: video_id }.compact)
   end
 
-  # Returns the api.video video resource (status, duration, thumbnail, assets…).
+  # Returns the api.video video resource (assets, thumbnail…) merged with its
+  # encoding status: `"playable"` (boolean) and `"duration"` (seconds), read
+  # from the dedicated /status endpoint since /videos/:id does not expose them.
   def retrieve_video(video_id)
-    request(:get, "/videos/#{video_id}")
+    video = request(:get, "/videos/#{video_id}")
+    status = request(:get, "/videos/#{video_id}/status")
+
+    video.merge(
+      "playable" => status.dig("encoding", "playable"),
+      "duration" => status.dig("encoding", "metadata", "duration")
+    )
   end
 
   def delete_video(video_id)

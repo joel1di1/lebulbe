@@ -40,7 +40,7 @@ class Content < ApplicationRecord
   # encoding it, filling in the duration and thumbnail returned by the API.
   def mark_ready_from_api_video!(video_data)
     return false unless processing?
-    return false unless video_data.dig("assets", "hls").present?
+    return false unless video_data["playable"]
 
     update!(
       status: "ready",

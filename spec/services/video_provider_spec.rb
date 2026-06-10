@@ -38,17 +38,23 @@ RSpec.describe VideoProvider do
   end
 
   describe "#retrieve_video" do
-    it "returns the api.video resource" do
-      stub_api_video_retrieve_video("vi-123", body: {
-        videoId: "vi-123",
-        assets: { thumbnail: "https://cdn.api.video/vod/vi-123/thumbnail.jpg" },
-        metadata: []
-      })
+    it "returns the api.video resource merged with its encoding status" do
+      stub_api_video_retrieve_video(
+        "vi-123",
+        body: {
+          videoId: "vi-123",
+          assets: { thumbnail: "https://cdn.api.video/vod/vi-123/thumbnail.jpg" },
+          metadata: []
+        },
+        status_body: { encoding: { playable: true, metadata: { duration: 123 } } }
+      )
 
       result = provider.retrieve_video("vi-123")
 
       expect(result["videoId"]).to eq("vi-123")
       expect(result.dig("assets", "thumbnail")).to eq("https://cdn.api.video/vod/vi-123/thumbnail.jpg")
+      expect(result["playable"]).to be(true)
+      expect(result["duration"]).to eq(123)
     end
 
     it "raises a NotFoundError for an unknown video" do

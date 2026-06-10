@@ -15,14 +15,17 @@ RSpec.describe "Webhooks::ApiVideo", type: :request do
   describe "POST /webhooks/api_video" do
     it "marks a processing content as ready once api.video reports it encoded" do
       content = create(:content, api_video_id: "vi-123", status: "processing")
-      stub_api_video_retrieve_video("vi-123", body: {
-        videoId: "vi-123",
-        duration: 123,
-        assets: {
-          hls: "https://vod.api.video/vi-123/hls/manifest.m3u8",
-          thumbnail: "https://vod.api.video/vi-123/thumbnail.jpg"
-        }
-      })
+      stub_api_video_retrieve_video(
+        "vi-123",
+        body: {
+          videoId: "vi-123",
+          assets: {
+            hls: "https://vod.api.video/vi-123/hls/manifest.m3u8",
+            thumbnail: "https://vod.api.video/vi-123/thumbnail.jpg"
+          }
+        },
+        status_body: { encoding: { playable: true, metadata: { duration: 123 } } }
+      )
 
       signed_post({ type: "video.encoding.quality.completed", videoId: "vi-123" })
 

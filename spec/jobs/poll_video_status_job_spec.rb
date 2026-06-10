@@ -7,20 +7,18 @@ RSpec.describe PollVideoStatusJob, type: :job do
       pending_content = create(:content, api_video_id: "vi-pending", status: "processing")
       published_content = create(:content, api_video_id: "vi-published", status: "uploading")
 
-      stub_api_video_auth
-      stub_request(:get, "https://ws.api.video/videos/vi-ready").to_return(
-        status: 200,
+      stub_api_video_retrieve_video(
+        "vi-ready",
         body: {
           videoId: "vi-ready",
-          duration: 42,
           assets: { hls: "https://vod.api.video/vi-ready/hls/manifest.m3u8", thumbnail: "https://vod.api.video/vi-ready/thumbnail.jpg" }
-        }.to_json,
-        headers: { "Content-Type" => "application/json" }
+        },
+        status_body: { encoding: { playable: true, metadata: { duration: 42 } } }
       )
-      stub_request(:get, "https://ws.api.video/videos/vi-pending").to_return(
-        status: 200,
-        body: { videoId: "vi-pending", assets: {} }.to_json,
-        headers: { "Content-Type" => "application/json" }
+      stub_api_video_retrieve_video(
+        "vi-pending",
+        body: { videoId: "vi-pending", assets: {} },
+        status_body: { encoding: { playable: false } }
       )
 
       described_class.new.perform
@@ -36,16 +34,14 @@ RSpec.describe PollVideoStatusJob, type: :job do
       failing_content = create(:content, api_video_id: "vi-error", status: "processing")
       ok_content = create(:content, api_video_id: "vi-ok", status: "processing")
 
-      stub_api_video_auth
-      stub_request(:get, "https://ws.api.video/videos/vi-error").to_return(status: 500, body: "{}")
-      stub_request(:get, "https://ws.api.video/videos/vi-ok").to_return(
-        status: 200,
+      stub_api_video_retrieve_video("vi-error", body: { title: "Error" }, status: 500)
+      stub_api_video_retrieve_video(
+        "vi-ok",
         body: {
           videoId: "vi-ok",
-          duration: 10,
           assets: { hls: "https://vod.api.video/vi-ok/hls/manifest.m3u8", thumbnail: "https://vod.api.video/vi-ok/thumbnail.jpg" }
-        }.to_json,
-        headers: { "Content-Type" => "application/json" }
+        },
+        status_body: { encoding: { playable: true, metadata: { duration: 10 } } }
       )
 
       described_class.new.perform
