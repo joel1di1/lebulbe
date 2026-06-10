@@ -48,7 +48,7 @@
 - [x] Personnalisation de l'univers : bannière, logo, coloris, liens sociaux, sites web, autres liens
 - [x] Gestion des widgets de dons (CRUD, ordre)
 - [x] Gestion des playlists publiques de la Création (création, ordre des contenus)
-- [ ] Tableau de bord basique : vues par contenu, nombre de contenus publiés
+- [x] Tableau de bord basique : vues par contenu, nombre de contenus publiés
 
 ## M4 — Front public
 
