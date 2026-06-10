@@ -5,6 +5,8 @@
 # is no CSRF token to verify.
 module Webhooks
   class ApiVideoController < ActionController::Base
+    skip_before_action :verify_authenticity_token
+
     def create
       return head :unauthorized unless valid_signature?
 
