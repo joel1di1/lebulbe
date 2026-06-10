@@ -12,6 +12,9 @@ fr:
       ready: "Prêt à publier"
       published: "Publié"
       disabled: "Dépublié"
+    social_link_kinds:
+      website: "Site web"
+      other: "Autre lien"
   activerecord:
     models:
       user:
@@ -68,3 +71,18 @@ fr:
         success: "Le contenu a été publié."
       unpublish:
         success: "Le contenu a été dépublié."
+    creations:
+      update:
+        success: "L'univers a été mis à jour."
+    social_links:
+      create:
+        success: "Le lien a été ajouté."
+      destroy:
+        success: "Le lien a été supprimé."
+    donation_widgets:
+      create:
+        success: "Le widget de don a été ajouté."
+      update:
+        success: "Le widget de don a été mis à jour."
+      destroy:
+        success: "Le widget de don a été supprimé."

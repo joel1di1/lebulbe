@@ -1,0 +1,88 @@
+- content_for :title, "Mon univers — LE BULBE"
+
+= render "creator_space/nav"
+
+h1 class="text-2xl font-bold text-green-700 mb-6" Mon univers
+
+section class="mb-10"
+  h2 class="text-lg font-semibold text-gray-800 mb-4" Identité visuelle et couleurs
+
+  = simple_form_for @creation, url: creator_space_creation_path, method: :patch, html: { multipart: true } do |f|
+    = f.error_notification
+
+    div class="grid gap-4 sm:grid-cols-3 mb-4"
+      div
+        label class="block text-sm font-medium text-gray-700 mb-1" Bannière
+        - if @creation.banner.attached?
+          = image_tag @creation.banner, class: "mb-2 h-16 w-full rounded-md object-cover"
+        = f.input :banner, as: :file, label: false, wrapper_html: { class: "mb-0" }
+      div
+        label class="block text-sm font-medium text-gray-700 mb-1" Logo
+        - if @creation.logo.attached?
+          = image_tag @creation.logo, class: "mb-2 h-16 w-16 rounded-md object-cover"
+        = f.input :logo, as: :file, label: false, wrapper_html: { class: "mb-0" }
+      div
+        label class="block text-sm font-medium text-gray-700 mb-1" Avatar
+        - if @creation.avatar.attached?
+          = image_tag @creation.avatar, class: "mb-2 h-16 w-16 rounded-full object-cover"
+        = f.input :avatar, as: :file, label: false, wrapper_html: { class: "mb-0" }
+
+    div class="grid gap-4 sm:grid-cols-2 mb-4"
+      = f.input :primary_color, as: :color, label: "Couleur principale", wrapper_html: { class: "mb-0" }, label_html: { class: "block text-sm font-medium text-gray-700 mb-1" }
+      = f.input :secondary_color, as: :color, label: "Couleur secondaire", wrapper_html: { class: "mb-0" }, label_html: { class: "block text-sm font-medium text-gray-700 mb-1" }
+
+    div class="grid gap-4 sm:grid-cols-2 mb-4"
+      = f.input :bluesky_url, label: "Bluesky", wrapper_html: { class: "mb-0" }, label_html: { class: "block text-sm font-medium text-gray-700 mb-1" }, input_html: { class: "w-full rounded-md border border-gray-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-600" }
+      = f.input :mastodon_url, label: "Mastodon", wrapper_html: { class: "mb-0" }, label_html: { class: "block text-sm font-medium text-gray-700 mb-1" }, input_html: { class: "w-full rounded-md border border-gray-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-600" }
+      = f.input :instagram_url, label: "Instagram", wrapper_html: { class: "mb-0" }, label_html: { class: "block text-sm font-medium text-gray-700 mb-1" }, input_html: { class: "w-full rounded-md border border-gray-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-600" }
+      = f.input :linkedin_url, label: "LinkedIn", wrapper_html: { class: "mb-0" }, label_html: { class: "block text-sm font-medium text-gray-700 mb-1" }, input_html: { class: "w-full rounded-md border border-gray-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-600" }
+      = f.input :facebook_url, label: "Facebook", wrapper_html: { class: "mb-0" }, label_html: { class: "block text-sm font-medium text-gray-700 mb-1" }, input_html: { class: "w-full rounded-md border border-gray-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-600" }
+
+    div class="mt-4"
+      = f.button :submit, "Enregistrer", class: "rounded-md bg-green-700 px-4 py-2 text-sm font-medium text-white hover:bg-green-800"
+
+section class="mb-10"
+  h2 class="text-lg font-semibold text-gray-800 mb-4" Sites web et autres liens
+
+  - if @creation.social_links.any?
+    ul class="mb-4 divide-y divide-gray-100 rounded-md border border-gray-200"
+      - @creation.social_links.order(:position, :id).each do |social_link|
+        li class="flex items-center justify-between gap-4 px-4 py-2 text-sm"
+          div
+            span class="font-medium text-gray-800" = social_link.label.presence || t("lebulbe.social_link_kinds.#{social_link.kind}")
+            span class="ml-2 text-gray-400" = social_link.url
+          div class="flex items-center gap-1"
+            = button_to "↑", move_up_creator_space_social_link_path(social_link), method: :patch, class: "rounded-md border border-gray-300 px-2 py-1 hover:bg-gray-50"
+            = button_to "↓", move_down_creator_space_social_link_path(social_link), method: :patch, class: "rounded-md border border-gray-300 px-2 py-1 hover:bg-gray-50"
+            = button_to "Supprimer", creator_space_social_link_path(social_link), method: :delete, data: { turbo_confirm: "Supprimer ce lien ?" }, class: "rounded-md border border-red-300 px-2 py-1 text-red-700 hover:bg-red-50"
+
+  = simple_form_for SocialLink.new, url: creator_space_social_links_path do |f|
+    div class="grid gap-4 sm:grid-cols-4 items-end"
+      = f.input :kind, collection: SocialLink.kinds.keys, label_method: ->(kind) { t("lebulbe.social_link_kinds.#{kind}") }, label: "Type", wrapper_html: { class: "mb-0" }, label_html: { class: "block text-sm font-medium text-gray-700 mb-1" }
+      = f.input :label, label: "Libellé", wrapper_html: { class: "mb-0" }, label_html: { class: "block text-sm font-medium text-gray-700 mb-1" }, input_html: { class: "w-full rounded-md border border-gray-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-600" }
+      = f.input :url, label: "URL", wrapper_html: { class: "mb-0" }, label_html: { class: "block text-sm font-medium text-gray-700 mb-1" }, input_html: { class: "w-full rounded-md border border-gray-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-600" }
+      = f.button :submit, "Ajouter", class: "rounded-md bg-green-700 px-4 py-2 text-sm font-medium text-white hover:bg-green-800"
+
+section
+  h2 class="text-lg font-semibold text-gray-800 mb-4" Widgets de dons
+
+  - if @creation.donation_widgets.any?
+    ul class="mb-4 divide-y divide-gray-100 rounded-md border border-gray-200"
+      - @creation.donation_widgets.order(:position, :id).each do |donation_widget|
+        li class="px-4 py-3 text-sm"
+          = simple_form_for donation_widget, url: creator_space_donation_widget_path(donation_widget), method: :patch do |f|
+            div class="grid gap-2 sm:grid-cols-4 items-end"
+              = f.input :label, label: "Libellé", wrapper_html: { class: "mb-0" }, label_html: { class: "block text-sm font-medium text-gray-700 mb-1" }, input_html: { class: "w-full rounded-md border border-gray-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-600" }
+              = f.input :url, label: "URL", wrapper_html: { class: "mb-0" }, label_html: { class: "block text-sm font-medium text-gray-700 mb-1" }, input_html: { class: "w-full rounded-md border border-gray-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-600" }
+              div class="flex items-center gap-1"
+                = f.button :submit, "Enregistrer", class: "rounded-md border border-green-700 px-2 py-1 text-green-700 hover:bg-green-50"
+                = button_to "↑", move_up_creator_space_donation_widget_path(donation_widget), method: :patch, class: "rounded-md border border-gray-300 px-2 py-1 hover:bg-gray-50"
+                = button_to "↓", move_down_creator_space_donation_widget_path(donation_widget), method: :patch, class: "rounded-md border border-gray-300 px-2 py-1 hover:bg-gray-50"
+              div
+                = button_to "Supprimer", creator_space_donation_widget_path(donation_widget), method: :delete, data: { turbo_confirm: "Supprimer ce widget de don ?" }, class: "rounded-md border border-red-300 px-2 py-1 text-red-700 hover:bg-red-50"
+
+  = simple_form_for DonationWidget.new, url: creator_space_donation_widgets_path do |f|
+    div class="grid gap-4 sm:grid-cols-3 items-end"
+      = f.input :label, label: "Libellé", wrapper_html: { class: "mb-0" }, label_html: { class: "block text-sm font-medium text-gray-700 mb-1" }, input_html: { class: "w-full rounded-md border border-gray-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-600" }
+      = f.input :url, label: "URL", wrapper_html: { class: "mb-0" }, label_html: { class: "block text-sm font-medium text-gray-700 mb-1" }, input_html: { class: "w-full rounded-md border border-gray-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-600" }
+      = f.button :submit, "Ajouter", class: "rounded-md bg-green-700 px-4 py-2 text-sm font-medium text-white hover:bg-green-800"

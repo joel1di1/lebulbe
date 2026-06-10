@@ -45,8 +45,8 @@
 - [x] Formulaire d'upload : métadonnées (titre, descriptif, vignette, thématiques) + upload direct navigateur → api.video (Stimulus + uploader JS, barre de progression)
 - [x] Liste « mes contenus » avec statuts + bouton **publier/dépublier** (statut `ready` ↔ `published`)
 - [x] Édition des métadonnées et de la vignette d'un contenu
-- [ ] Personnalisation de l'univers : bannière, logo, coloris, liens sociaux, sites web, autres liens
-- [ ] Gestion des widgets de dons (CRUD, ordre)
+- [x] Personnalisation de l'univers : bannière, logo, coloris, liens sociaux, sites web, autres liens
+- [x] Gestion des widgets de dons (CRUD, ordre)
 - [ ] Gestion des playlists publiques de la Création (création, ordre des contenus)
 - [ ] Tableau de bord basique : vues par contenu, nombre de contenus publiés
 

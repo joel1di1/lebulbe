@@ -29,7 +29,7 @@ Rails.application.routes.draw do
       end
     end
 
-    resources :donation_widgets, except: [ :show, :index ], controller: "creator_space/donation_widgets" do
+    resources :donation_widgets, only: [ :create, :update, :destroy ], controller: "creator_space/donation_widgets" do
       member do
         patch :move_up
         patch :move_down
