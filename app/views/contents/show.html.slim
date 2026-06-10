@@ -12,5 +12,5 @@ h1 class="text-3xl font-bold text-green-700" = @content.title
 p class="mt-4 text-gray-600"
   = @content.description
 
-p class="mt-8 text-sm text-gray-400"
-  | Partage et indicateurs de progression à venir.
+div class="mt-8"
+  = render "shared/share", content: @content, creation: @creation

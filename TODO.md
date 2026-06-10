@@ -55,8 +55,8 @@
 - [x] Home : rails éditoriaux (vignettes avec indicateur de progression si connecté), liste des créateurs
 - [x] Bouton « Surprends-moi » : contenu publié au hasard (non vu si connecté)
 - [x] Page Création : univers personnalisé (coloris, bannière, logo, liens sociaux, dons, contenus par playlists — playlist unique non matérialisée)
-- [ ] Page Contenu : entête/pied de la Création, vignette → player, durée, descriptif
-- [ ] Partage : Bluesky, Mastodon (instance saisie), copie de lien, email
+- [x] Page Contenu : entête/pied de la Création, vignette → player, durée, descriptif
+- [x] Partage : Bluesky, Mastodon (instance saisie), copie de lien, email
 - [ ] Recherche full-text (contenus + créations) + page de résultats
 - [ ] Responsive desktop + mobile ; lazy-loading et variants d'images
 

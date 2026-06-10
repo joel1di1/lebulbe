@@ -32,5 +32,17 @@ RSpec.describe "Contents", type: :request do
 
       expect(response).to have_http_status(:not_found)
     end
+
+    it "renders sharing options" do
+      creation = create(:creation, title: "Un Café Décroissant")
+      content = create(:content, creation: creation, title: "Pourquoi décroître ?")
+
+      get "/c/#{creation.slug}/#{content.slug}"
+
+      expect(response.body).to include("Partager sur Bluesky")
+      expect(response.body).to include("Partager sur Mastodon")
+      expect(response.body).to include("Copier le lien")
+      expect(response.body).to include("Partager par e-mail")
+    end
   end
 end
