@@ -18,6 +18,8 @@ fr:
     playlist_visibilities:
       public: "Publique"
       private: "Privée"
+    discovery:
+      no_content: "Aucun contenu n'est disponible pour le moment."
   activerecord:
     models:
       user:
