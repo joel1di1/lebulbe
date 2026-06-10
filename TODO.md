@@ -27,8 +27,8 @@
 - [x] Migration + modèle `WatchProgress` (unique par user+content, position en secondes)
 - [x] Migrations + modèles `Rail` / `RailItem` (référence polymorphe Content/Playlist, positions)
 - [x] Migration + modèle `AdminActionLog` (admin, action, cible polymorphe)
-- [ ] Routing : `/:username`, `/c/:slug`, `/c/:slug/:content_slug` ; redirection profil créateur → page Création
-- [ ] Seeds : 9 thématiques initiales (Alimentation, Énergie, Habitat, Mobilité, Nature & biodiversité, Économie & travail, Société, Cuisine, Voyages) + données de démo (admin, créateurs, contenus factices, rails)
+- [x] Routing : `/:username`, `/c/:slug`, `/c/:slug/:content_slug` ; redirection profil créateur → page Création
+- [x] Seeds : 9 thématiques initiales (Alimentation, Énergie, Habitat, Mobilité, Nature & biodiversité, Économie & travail, Société, Cuisine, Voyages) + données de démo (admin, créateurs, contenus factices, rails)
 - [x] Tests modèles (validations, workflow de statut, unicités, héritage thématiques)
 
 ## M2 — Intégration api.video

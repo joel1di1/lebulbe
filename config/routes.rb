@@ -18,4 +18,13 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   root "pages#home"
+
+  slug = /[a-z0-9-]+/
+
+  get "c/:creation_slug/:content_slug", to: "contents#show", as: :content,
+      constraints: { creation_slug: slug, content_slug: slug }
+  get "c/:creation_slug", to: "creations#show", as: :creation, constraints: { creation_slug: slug }
+
+  # Catch-all profile route — must stay last so it never shadows the routes above.
+  get ":username", to: "profiles#show", as: :profile, constraints: { username: /[a-z0-9_-]+/ }
 end

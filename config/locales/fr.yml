@@ -1,4 +1,9 @@
 fr:
+  lebulbe:
+    user_roles:
+      user: "Utilisateur enregistré"
+      creator: "Créateur"
+      admin: "Administrateur"
   activerecord:
     models:
       user:
@@ -38,6 +43,7 @@ fr:
           attributes:
             username:
               invalid_username: "ne doit contenir que des lettres minuscules, chiffres, tirets et underscores"
+              reserved_username: "est réservé et ne peut pas être utilisé"
         content:
           attributes:
             status:

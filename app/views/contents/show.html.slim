@@ -1,0 +1,12 @@
+- content_for :title, "#{@content.title} — #{@creation.title} — LE BULBE"
+
+p class="text-sm text-gray-400"
+  = link_to @creation.title, creation_path(@creation.slug)
+
+h1 class="text-3xl font-bold text-green-700" = @content.title
+
+p class="mt-4 text-gray-600"
+  = @content.description
+
+p class="mt-8 text-sm text-gray-400"
+  | Page Contenu — lecteur vidéo, partage et reprise de lecture à venir.

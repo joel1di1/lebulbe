@@ -4,6 +4,13 @@ class User < ApplicationRecord
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
 
+  # Top-level URL segments already routed to (static pages, mounted engines,
+  # devise) — kept out of usernames so /:username never shadows them.
+  RESERVED_USERNAMES = %w[
+    concept evenements mentions-legales confidentialite recherche
+    c users admin up rails cable assets
+  ].freeze
+
   has_one_attached :avatar
   has_one_attached :banner
 
@@ -16,5 +23,6 @@ class User < ApplicationRecord
   enum :role, { user: "user", creator: "creator", admin: "admin" }, default: "user", validate: true
 
   validates :username, presence: true, uniqueness: true,
-            format: { with: /\A[a-z0-9_-]+\z/, message: :invalid_username }
+            format: { with: /\A[a-z0-9_-]+\z/, message: :invalid_username },
+            exclusion: { in: RESERVED_USERNAMES, message: :reserved_username }
 end
