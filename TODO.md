@@ -33,12 +33,12 @@
 
 ## M2 — Intégration api.video
 
-- [ ] Compte sandbox api.video + clé API dans les credentials Rails (sandbox dev/staging, production en prod)
-- [ ] Service `VideoProvider` : création vidéo, génération de delegated upload token, lecture métadonnées (durée, vignette), suppression
-- [ ] Endpoint webhook (signature vérifiée) : `video.encoded` → statut `ready` + récupération durée/vignette
-- [ ] Job de polling en fallback du webhook
-- [ ] Partial player : vignette → clic → chargement du player api.video (pas d'autoplay), reprise à la position sauvegardée
-- [ ] Tests : transitions de statut, webhook, VideoProvider (client mocké)
+- [x] Clé API + secret de signature webhook dans les credentials Rails (`api_video.api_key`, `api_video.webhook_signature_secret`) — placeholders à remplacer par les vraies valeurs du compte sandbox (cf. § « À fournir »)
+- [x] Service `VideoProvider` : création vidéo, génération de delegated upload token, lecture métadonnées (durée, vignette), suppression
+- [x] Endpoint webhook (signature HMAC vérifiée) : encodage terminé → statut `ready` + récupération durée/vignette
+- [x] Job de polling en fallback du webhook (`PollVideoStatusJob`)
+- [x] Partial player : vignette → clic → chargement du player api.video (pas d'autoplay), reprise à la position sauvegardée
+- [x] Tests : transitions de statut, webhook, VideoProvider et job de polling (client mocké via WebMock)
 
 ## M3 — Espace créateur
 
@@ -94,5 +94,6 @@
 
 - [ ] URLs exactes des réseaux sociaux Le Bulbe (pied de page)
 - [ ] Nom de domaine définitif
+- [ ] Compte sandbox api.video : remplacer les placeholders `api_video.api_key` et `api_video.webhook_signature_secret` dans les credentials Rails par les vraies valeurs (clé API + secret du webhook créé sur le compte sandbox, événements d'encodage)
 - [ ] Plan api.video de production
 - [ ] Charte graphique définitive (remplace le thème sobre provisoire)

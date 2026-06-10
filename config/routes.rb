@@ -10,6 +10,8 @@ Rails.application.routes.draw do
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
+  post "webhooks/api_video", to: "webhooks/api_video#create"
+
   get "concept", to: "pages#concept"
   get "evenements", to: "pages#evenements"
   get "mentions-legales", to: "pages#mentions_legales"

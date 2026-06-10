@@ -1,0 +1,76 @@
+# Thin client for the api.video REST API (https://docs.api.video).
+#
+# api.video does not publish an official Ruby SDK, so we talk to its HTTP API
+# directly with Faraday. Authentication uses short-lived bearer tokens
+# obtained from an API key (cf. https://docs.api.video/reference/authentication-guide).
+class VideoProvider
+  class Error < StandardError; end
+  class NotFoundError < Error; end
+
+  BASE_URL = "https://ws.api.video"
+  ACCESS_TOKEN_CACHE_KEY = "video_provider/access_token"
+
+  def initialize(api_key: Rails.application.credentials.dig(:api_video, :api_key))
+    @api_key = api_key
+  end
+
+  # Creates a video object on api.video. Returns the api.video video resource
+  # (including its `videoId`).
+  def create_video(title:, description: nil)
+    request(:post, "/videos", body: { title: title, description: description }.compact)
+  end
+
+  # Creates a delegated upload token, optionally tied to an existing video, so
+  # that the browser can upload directly to api.video without exposing our API key.
+  def create_upload_token(video_id: nil)
+    request(:post, "/upload-tokens", body: { videoId: video_id }.compact)
+  end
+
+  # Returns the api.video video resource (status, duration, thumbnail, assets…).
+  def retrieve_video(video_id)
+    request(:get, "/videos/#{video_id}")
+  end
+
+  def delete_video(video_id)
+    request(:delete, "/videos/#{video_id}")
+    true
+  end
+
+  private
+
+  def request(method, path, body: nil)
+    response = connection.public_send(method, path) do |req|
+      req.headers["Authorization"] = "Bearer #{access_token}"
+      req.body = body if body
+    end
+
+    parse(response)
+  end
+
+  def access_token
+    Rails.cache.fetch(ACCESS_TOKEN_CACHE_KEY, expires_in: 55.minutes) do
+      response = connection.post("/auth/api-key") do |req|
+        req.body = { apiKey: @api_key }
+      end
+
+      raise Error, "api.video authentication failed (#{response.status})" unless response.success?
+
+      response.body.fetch("access_token")
+    end
+  end
+
+  def connection
+    @connection ||= Faraday.new(url: BASE_URL) do |f|
+      f.request :json
+      f.response :json, content_type: /\bjson$/
+      f.adapter Faraday.default_adapter
+    end
+  end
+
+  def parse(response)
+    raise NotFoundError, "api.video resource not found" if response.status == 404
+    raise Error, "api.video request failed (#{response.status}): #{response.body}" unless response.success?
+
+    response.body
+  end
+end

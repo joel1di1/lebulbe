@@ -5,8 +5,12 @@ p class="text-sm text-gray-400"
 
 h1 class="text-3xl font-bold text-green-700" = @content.title
 
+- if @content.duration_seconds.present?
+  div class="mt-4"
+    = render "player", content: @content, resume_at: @resume_at
+
 p class="mt-4 text-gray-600"
   = @content.description
 
 p class="mt-8 text-sm text-gray-400"
-  | Page Contenu — lecteur vidéo, partage et reprise de lecture à venir.
+  | Partage et indicateurs de progression à venir.

@@ -36,6 +36,21 @@ class Content < ApplicationRecord
     title_changed? || super
   end
 
+  # Transitions a `processing` content to `ready` once api.video has finished
+  # encoding it, filling in the duration and thumbnail returned by the API.
+  def mark_ready_from_api_video!(video_data)
+    return false unless processing?
+    return false unless video_data.dig("assets", "hls").present?
+
+    update!(
+      status: "ready",
+      duration_seconds: video_data["duration"] || duration_seconds,
+      api_video_thumbnail_url: video_data.dig("assets", "thumbnail") || api_video_thumbnail_url
+    )
+
+    true
+  end
+
   private
 
   def status_transition_must_be_allowed

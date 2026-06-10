@@ -48,6 +48,9 @@ gem "image_processing", "~> 1.2"
 # Slugs and friendly URLs [https://github.com/norman/friendly_id]
 gem "friendly_id"
 
+# HTTP client used by the api.video integration [https://github.com/lostisland/faraday]
+gem "faraday"
+
 # Flexible authentication solution for Rails [https://github.com/heartcombo/devise]
 gem "devise"
 
@@ -91,4 +94,7 @@ group :test do
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
   gem "capybara"
   gem "selenium-webdriver"
+
+  # Stub HTTP requests to the api.video API [https://github.com/bblimke/webmock]
+  gem "webmock"
 end

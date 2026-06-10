@@ -131,6 +131,43 @@ RSpec.describe Content, type: :model do
     end
   end
 
+  describe "#mark_ready_from_api_video!" do
+    let(:video_data) do
+      {
+        "duration" => 321,
+        "assets" => {
+          "hls" => "https://vod.api.video/vi-123/hls/manifest.m3u8",
+          "thumbnail" => "https://vod.api.video/vi-123/thumbnail.jpg"
+        }
+      }
+    end
+
+    it "transitions a processing content to ready and stores its duration and thumbnail" do
+      content.save!
+      content.update!(status: "processing")
+
+      expect(content.mark_ready_from_api_video!(video_data)).to be(true)
+      expect(content).to be_ready
+      expect(content.duration_seconds).to eq(321)
+      expect(content.api_video_thumbnail_url).to eq("https://vod.api.video/vi-123/thumbnail.jpg")
+    end
+
+    it "does nothing when the content is not processing" do
+      content.save!
+
+      expect(content.mark_ready_from_api_video!(video_data)).to be(false)
+      expect(content).to be_uploading
+    end
+
+    it "does nothing when api.video has not finished encoding the video" do
+      content.save!
+      content.update!(status: "processing")
+
+      expect(content.mark_ready_from_api_video!({ "assets" => {} })).to be(false)
+      expect(content).to be_processing
+    end
+  end
+
   describe "friendly_id slug" do
     it "generates a slug from the title, scoped to the creation" do
       content.title = "Mon Premier Épisode"
