@@ -4,3 +4,20 @@ div class="text-center py-16"
   h1 class="text-4xl font-bold text-green-700" LE BULBE
   p class="mt-4 text-lg text-gray-600"
     | La plateforme vidéo de la bifurcation écologique.
+
+- @home_rails.each do |home_rail|
+  = render "home_rails/rail", rail: home_rail, watch_progresses: @watch_progresses
+
+section
+  h2 class="mb-4 text-lg font-semibold text-gray-800" Les créateurs
+  - if @creations.empty?
+    p class="text-gray-500" Aucun créateur publié pour le moment.
+  - else
+    div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"
+      - @creations.each do |creation|
+        = link_to creation_path(creation.slug), class: "block text-center" do
+          - if creation.avatar.attached?
+            = image_tag creation.avatar.variant(resize_to_limit: [ 160, 160 ]), loading: "lazy", class: "mx-auto h-20 w-20 rounded-full object-cover"
+          - else
+            div class="mx-auto h-20 w-20 rounded-full bg-gray-100"
+          p class="mt-2 truncate text-sm font-medium text-gray-800" = creation.title

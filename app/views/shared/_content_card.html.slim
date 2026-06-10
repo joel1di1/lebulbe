@@ -1,0 +1,15 @@
+- watch_progress = local_assigns[:watch_progresses]&.[](content.id)
+
+div class="w-48 flex-shrink-0"
+  = link_to content_path(content.creation.slug, content.slug), class: "block" do
+    div class="relative aspect-video w-full overflow-hidden rounded-lg bg-gray-100"
+      - if content.api_video_thumbnail_url.present?
+        img src=content.api_video_thumbnail_url alt="" loading="lazy" class="h-full w-full object-cover"
+      - elsif content.thumbnail.attached?
+        = image_tag content.thumbnail.variant(resize_to_limit: [ 320, 180 ]), loading: "lazy", class: "h-full w-full object-cover"
+      - if watch_progress && content.duration_seconds.to_i.positive?
+        div class="absolute inset-x-0 bottom-0 h-1 bg-black/20"
+          div class="h-1 bg-green-600" style="width: #{[ (watch_progress.position_seconds.to_f / content.duration_seconds * 100), 100 ].min}%"
+    p class="mt-2 truncate text-sm font-medium text-gray-800" = content.title
+    - if content.duration_seconds.present?
+      p class="text-xs text-gray-400" = format_duration(content.duration_seconds)

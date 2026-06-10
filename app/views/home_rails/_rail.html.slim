@@ -1,0 +1,12 @@
+- items = rail.home_rail_items.sort_by(&:position).select { |home_rail_item| visible?(home_rail_item.item) }
+
+- if items.any?
+  section class="mb-10"
+    h2 class="mb-4 text-lg font-semibold text-gray-800" = rail.title
+    div class="flex gap-4 overflow-x-auto pb-2"
+      - items.each do |home_rail_item|
+        - item = home_rail_item.item
+        - if item.is_a?(Content)
+          = render "shared/content_card", content: item, watch_progresses: local_assigns[:watch_progresses]
+        - else
+          = render "shared/playlist_card", playlist: item
