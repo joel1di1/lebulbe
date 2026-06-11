@@ -14,15 +14,15 @@ class PlaylistItemsController < ApplicationController
     playlist_item.position = (@playlist.playlist_items.maximum(:position) || -1) + 1
 
     if playlist_item.save
-      redirect_to edit_playlist_path(@playlist), notice: t(".success")
+      redirect_back fallback_location: edit_playlist_path(@playlist), notice: t(".success")
     else
-      redirect_to edit_playlist_path(@playlist), alert: playlist_item.errors.full_messages.to_sentence
+      redirect_back fallback_location: edit_playlist_path(@playlist), alert: playlist_item.errors.full_messages.to_sentence
     end
   end
 
   def destroy
     @playlist_item.destroy
-    redirect_to edit_playlist_path(@playlist), notice: t(".success")
+    redirect_back fallback_location: edit_playlist_path(@playlist), notice: t(".success")
   end
 
   def move_up

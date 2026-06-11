@@ -12,5 +12,7 @@ h1 class="text-3xl font-bold text-green-700" = @content.title
 p class="mt-4 text-gray-600"
   = @content.description
 
-div class="mt-8"
+div class="mt-8 flex flex-wrap items-center gap-4"
   = render "shared/share", content: @content, creation: @creation
+  - if user_signed_in?
+    = render "add_to_playlist", content: @content

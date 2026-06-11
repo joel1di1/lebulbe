@@ -15,6 +15,19 @@ RSpec.describe "PlaylistItems", type: :request do
 
       expect(response).to redirect_to(edit_playlist_path(playlist))
     end
+
+    it "redirects back to the Contenu page when added from the add-to-playlist popup" do
+      user = create(:user)
+      content = create(:content, status: "ready")
+      playlist = create(:playlist, user: user)
+      sign_in user
+
+      post playlist_playlist_items_path(playlist),
+        params: { playlist_item: { content_id: content.id } },
+        headers: { "HTTP_REFERER" => content_path(content.creation.slug, content.slug) }
+
+      expect(response).to redirect_to(content_path(content.creation.slug, content.slug))
+    end
   end
 
   describe "DELETE /mes-playlists/:playlist_id/contenus/:id" do

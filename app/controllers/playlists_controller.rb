@@ -17,7 +17,8 @@ class PlaylistsController < ApplicationController
     @playlist = current_user.playlists.build(playlist_params)
 
     if @playlist.save
-      redirect_to playlists_path, notice: t(".success")
+      add_initial_content(@playlist)
+      redirect_back fallback_location: playlists_path, notice: t(".success")
     else
       render :new, status: :unprocessable_entity
     end
@@ -55,5 +56,12 @@ class PlaylistsController < ApplicationController
     return Content.none unless current_user.creator? && current_user.creation.present?
 
     current_user.creation.contents.where(status: %w[ready published]).order(:title) - @playlist.contents
+  end
+
+  def add_initial_content(playlist)
+    content = Content.find_by(id: params[:content_id])
+    return if content.nil?
+
+    playlist.playlist_items.create(content: content, position: 0)
   end
 end

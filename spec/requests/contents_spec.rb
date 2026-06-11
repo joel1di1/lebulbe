@@ -44,5 +44,17 @@ RSpec.describe "Contents", type: :request do
       expect(response.body).to include("Copier le lien")
       expect(response.body).to include("Partager par e-mail")
     end
+
+    it "shows the add-to-playlist popup to signed-in users only" do
+      creation = create(:creation, title: "Un Café Décroissant")
+      content = create(:content, creation: creation, title: "Pourquoi décroître ?")
+
+      get "/c/#{creation.slug}/#{content.slug}"
+      expect(response.body).not_to include("Ajouter à une playlist")
+
+      sign_in create(:user)
+      get "/c/#{creation.slug}/#{content.slug}"
+      expect(response.body).to include("Ajouter à une playlist")
+    end
   end
 end

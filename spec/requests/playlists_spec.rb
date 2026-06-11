@@ -42,6 +42,20 @@ RSpec.describe "Playlists", type: :request do
 
       expect(response).to have_http_status(:unprocessable_entity)
     end
+
+    it "adds the given content to the newly created playlist and redirects back" do
+      user = create(:user)
+      content = create(:content, status: "ready")
+      sign_in user
+
+      post playlists_path,
+        params: { playlist: { title: "Mes favoris" }, content_id: content.id },
+        headers: { "HTTP_REFERER" => content_path(content.creation.slug, content.slug) }
+
+      playlist = user.playlists.find_by(title: "Mes favoris")
+      expect(playlist.contents).to contain_exactly(content)
+      expect(response).to redirect_to(content_path(content.creation.slug, content.slug))
+    end
   end
 
   describe "GET /mes-playlists/:id/edit" do

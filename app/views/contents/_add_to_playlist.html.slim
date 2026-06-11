@@ -1,0 +1,23 @@
+= turbo_frame_tag "add_to_playlist_#{content.id}", class: "inline-block"
+  details class="relative"
+    summary class="cursor-pointer list-none rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
+      | Ajouter à une playlist
+    div class="absolute left-0 z-10 mt-2 w-64 rounded-md border border-gray-200 bg-white p-3 shadow-lg"
+      - if current_user.playlists.any?
+        ul class="mb-3 divide-y divide-gray-100"
+          - current_user.playlists.order(:title).each do |playlist|
+            - playlist_item = playlist.playlist_items.find_by(content_id: content.id)
+            li class="flex items-center justify-between gap-2 py-1.5 text-sm"
+              span class="truncate text-gray-800" = playlist.title
+              - if playlist_item
+                = button_to "Retirer", playlist_playlist_item_path(playlist, playlist_item), method: :delete, class: "rounded-md border border-red-300 px-2 py-1 text-xs text-red-700 hover:bg-red-50"
+              - else
+                = button_to "Ajouter", playlist_playlist_items_path(playlist), method: :post, params: { playlist_item: { content_id: content.id } }, class: "rounded-md border border-green-700 px-2 py-1 text-xs text-green-700 hover:bg-green-50"
+      - else
+        p class="mb-3 text-sm text-gray-500" Vous n'avez pas encore de playlist.
+
+      = simple_form_for Playlist.new, url: playlists_path do |f|
+        = hidden_field_tag :content_id, content.id
+        div class="flex items-end gap-2"
+          = f.input :title, label: "Nouvelle playlist", wrapper_html: { class: "mb-0 flex-1" }, label_html: { class: "block text-xs font-medium text-gray-700 mb-1" }, input_html: { class: "w-full rounded-md border border-gray-300 px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-green-600" }
+          = f.button :submit, "Créer et ajouter", class: "rounded-md bg-green-700 px-2 py-1 text-xs font-medium text-white hover:bg-green-800"
