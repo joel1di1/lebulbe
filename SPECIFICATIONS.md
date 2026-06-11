@@ -153,7 +153,7 @@ Creation 1──* SocialLink / DonationWidget
   - historique de visionnage ;
   - édition : image d'illustration, photo de profil, identifiant, email, mot de passe ;
   - gestion des playlists : créer, supprimer, réordonner, rendre publique/privée ;
-  - suppression de compte (RGPD).
+  - suppression de compte (RGPD) : suppression définitive du compte (cascade sur playlists et historique de visionnage). Réservée aux comptes non-créateurs ; un compte créateur doit contacter l'équipe pour fermer son compte (évite la suppression accidentelle d'une Création publique et de ses vidéos api.video).
 - **Blocs créateur supplémentaires** (espace créateur) :
   - **upload de contenu** + saisie des métadonnées (titre, descriptif, vignette, thématiques) ;
   - liste de ses contenus avec statut (en traitement / prêt / publié / désactivé) et **bouton publier/dépublier** ;

@@ -20,6 +20,8 @@ fr:
       private: "Privée"
     discovery:
       no_content: "Aucun contenu n'est disponible pour le moment."
+    account_deletion:
+      creator_blocked: "Les comptes créateurs ne peuvent pas être supprimés directement. Contactez-nous pour fermer votre compte."
   activerecord:
     models:
       user:

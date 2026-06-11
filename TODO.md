@@ -62,13 +62,13 @@
 
 ## M5 — Comptes, historique & playlists
 
-- [ ] Profil public `/:username` : bannière, identifiant, image de profil, statut, playlists publiques
-- [ ] Profil privé : édition (images, identifiant, email, mot de passe)
-- [ ] Historique de visionnage + liste « en cours de lecture » (clic → reprise au timecode)
-- [ ] WatchProgress : enregistrement throttlé depuis le player, indicateurs de progression sur toutes les vignettes
-- [ ] Playlists utilisateur : CRUD, réordonner, publique/privée
-- [ ] Popup « ajouter à une playlist » sur la page Contenu (Turbo frame, création à la volée)
-- [ ] Suppression de compte (RGPD : purge WatchProgress, anonymisation)
+- [x] Profil public `/:username` : bannière, identifiant, image de profil, statut, playlists publiques
+- [x] Profil privé : édition (images, identifiant, email, mot de passe)
+- [x] Historique de visionnage + liste « en cours de lecture » (clic → reprise au timecode)
+- [x] WatchProgress : enregistrement throttlé depuis le player, indicateurs de progression sur toutes les vignettes
+- [x] Playlists utilisateur : CRUD, réordonner, publique/privée (déjà livré en M3 via `/mes-playlists`)
+- [x] Popup « ajouter à une playlist » sur la page Contenu (Turbo frame, création à la volée)
+- [x] Suppression de compte (RGPD) : suppression définitive pour les comptes non-créateurs (cascade playlists/historique déjà en place) ; les comptes créateurs ne peuvent pas s'auto-supprimer (doivent contacter l'équipe), pour éviter la suppression accidentelle d'une Création publique et de ses vidéos api.video
 
 ## M6 — Backoffice admin
 
