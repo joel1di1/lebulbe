@@ -28,9 +28,13 @@ div class="mb-6 flex items-center justify-between"
               - else
                 = t("lebulbe.content_statuses.#{content.status}")
             td class="py-2 pr-4" = content.views_count
-            td class="py-2 pr-4 text-right whitespace-nowrap"
-              - if (content.ready? || content.disabled?) && !content.moderated_at?
-                = button_to "Publier", publish_creator_space_content_path(content), method: :patch, class: "rounded-md border border-green-700 px-3 py-1 text-green-700 hover:bg-green-50"
-              - elsif content.published?
-                = button_to "Dépublier", unpublish_creator_space_content_path(content), method: :patch, class: "rounded-md border border-gray-300 px-3 py-1 text-gray-700 hover:bg-gray-50"
-              = button_to "Supprimer", creator_space_content_path(content), method: :delete, data: { turbo_confirm: "Supprimer définitivement ce contenu ?" }, class: "ml-2 rounded-md border border-red-300 px-3 py-1 text-red-700 hover:bg-red-50"
+            td class="py-2 pr-4 whitespace-nowrap"
+              div class="flex flex-wrap items-center justify-end gap-2"
+                - if content.published?
+                  = link_to "Voir", content_path(current_creation.slug, content.slug), target: "_blank", rel: "noopener", class: "rounded-md border border-gray-300 px-3 py-1 text-gray-700 hover:bg-gray-50"
+                  = render "shared/copy_link_button", url: content_url(current_creation.slug, content.slug)
+                - if (content.ready? || content.disabled?) && !content.moderated_at?
+                  = button_to "Publier", publish_creator_space_content_path(content), method: :patch, class: "rounded-md border border-green-700 px-3 py-1 text-green-700 hover:bg-green-50"
+                - elsif content.published?
+                  = button_to "Dépublier", unpublish_creator_space_content_path(content), method: :patch, class: "rounded-md border border-gray-300 px-3 py-1 text-gray-700 hover:bg-gray-50"
+                = button_to "Supprimer", creator_space_content_path(content), method: :delete, data: { turbo_confirm: "Supprimer définitivement ce contenu ?" }, class: "rounded-md border border-red-300 px-3 py-1 text-red-700 hover:bg-red-50"

@@ -7,12 +7,19 @@ div class="mb-6 flex items-center justify-between"
 - if @playlists.empty?
   p class="text-gray-500" Vous n'avez pas encore créé de playlist.
 - else
+  / Les playlists publiques apparaissent sur la page Création (créateurs) ou
+  / sur le profil public — « Voir » et la copie de lien pointent cette page.
+  - public_page_path = current_user.creation ? creation_path(current_user.creation.slug) : profile_path(current_user.username)
+  - public_page_url = current_user.creation ? creation_url(current_user.creation.slug) : profile_url(current_user.username)
   ul class="divide-y divide-gray-100 rounded-md border border-gray-200"
     - @playlists.each do |playlist|
       li class="flex items-center justify-between gap-4 px-4 py-3 text-sm"
         div
           = link_to playlist.title, edit_playlist_path(playlist), class: "font-medium text-green-700 hover:underline"
           span class="ml-2 text-gray-400" = t("lebulbe.playlist_visibilities.#{playlist.visibility}")
-        div class="flex items-center gap-2"
+        div class="flex flex-wrap items-center justify-end gap-2"
+          - if playlist.visibility_public?
+            = link_to "Voir", public_page_path, target: "_blank", rel: "noopener", class: "rounded-md border border-gray-300 px-3 py-1 hover:bg-gray-50"
+            = render "shared/copy_link_button", url: public_page_url
           = link_to "Modifier", edit_playlist_path(playlist), class: "rounded-md border border-gray-300 px-3 py-1 hover:bg-gray-50"
           = button_to "Supprimer", playlist_path(playlist), method: :delete, data: { turbo_confirm: "Supprimer cette playlist ?" }, class: "rounded-md border border-red-300 px-3 py-1 text-red-700 hover:bg-red-50"

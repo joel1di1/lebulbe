@@ -6,6 +6,8 @@ module CreatorSpace
     before_action :authenticate_user!
     before_action :require_creator!
 
+    helper_method :current_creation
+
     private
 
     def require_creator!

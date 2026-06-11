@@ -1,0 +1,7 @@
+/ Bouton « copier le lien public » (stimulus-clipboard).
+/ Locals : url (URL absolue à copier), label (optionnel).
+- label = local_assigns.fetch(:label, "Copier le lien public")
+span data-controller="clipboard" data-clipboard-success-content-value="Copié !"
+  input type="hidden" value=url data-clipboard-target="source"
+  button type="button" data-action="clipboard#copy" data-clipboard-target="button" class="rounded-md border border-gray-300 px-3 py-1 hover:bg-gray-50"
+    = label

@@ -2,13 +2,17 @@
 
 = render "creator_space/nav"
 
-div class="mb-6 flex items-center justify-between"
+div class="mb-6 flex items-center justify-between gap-4"
   h1 class="text-2xl font-bold text-green-700" = @content.title
-  span class="rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-700"
-    - if @content.moderated_at?
-      = t("lebulbe.content_statuses.moderated")
-    - else
-      = t("lebulbe.content_statuses.#{@content.status}")
+  div class="flex items-center gap-2 text-sm"
+    - if @content.published?
+      = link_to "Voir", content_path(current_creation.slug, @content.slug), target: "_blank", rel: "noopener", class: "rounded-md border border-gray-300 px-3 py-1 text-gray-700 hover:bg-gray-50"
+      = render "shared/copy_link_button", url: content_url(current_creation.slug, @content.slug)
+    span class="rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-700"
+      - if @content.moderated_at?
+        = t("lebulbe.content_statuses.moderated")
+      - else
+        = t("lebulbe.content_statuses.#{@content.status}")
 
 - if @content.uploading?
   div class="mb-8 rounded-md border border-gray-200 p-4" data-controller="uploader" data-uploader-token-value=@upload_token data-uploader-video-id-value=@content.api_video_id data-uploader-callback-url-value=uploaded_creator_space_content_path(@content) data-uploader-upload-url-value=Rails.configuration.x.api_video.upload_url

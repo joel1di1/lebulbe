@@ -37,6 +37,20 @@ RSpec.describe "CreatorSpace::Contents", type: :request do
       expect(response).to have_http_status(:ok)
       expect(response.body).to include("Mon premier épisode")
     end
+
+    it "offers the public link and its copy button for published contents only" do
+      creation = create(:creation)
+      published = published_content(creation: creation)
+      create(:content, creation: creation, status: "ready")
+
+      sign_in creation.user
+
+      get "/espace-createur/contenus"
+
+      expect(response.body).to include(content_url(creation.slug, published.slug))
+      expect(response.body.scan("Copier le lien public").size).to eq(1)
+      expect(response.body.scan(">Voir<").size).to eq(1)
+    end
   end
 
   describe "POST /espace-createur/contenus" do

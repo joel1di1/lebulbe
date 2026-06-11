@@ -18,6 +18,28 @@ RSpec.describe "Playlists", type: :request do
       expect(response).to have_http_status(:ok)
       expect(response.body).to include(playlist.title)
     end
+
+    it "offers the public page link and its copy button for public playlists only" do
+      user = create(:user)
+      create(:playlist, user: user, title: "Publique", visibility: "public")
+      create(:playlist, user: user, title: "Privée", visibility: "private")
+      sign_in user
+
+      get playlists_path
+
+      expect(response.body).to include(profile_url(user.username))
+      expect(response.body.scan("Copier le lien public").size).to eq(1)
+    end
+
+    it "points the public page link to the Création page for creators" do
+      creation = create(:creation)
+      create(:playlist, user: creation.user, visibility: "public")
+      sign_in creation.user
+
+      get playlists_path
+
+      expect(response.body).to include(creation_url(creation.slug))
+    end
   end
 
   describe "POST /mes-playlists" do
