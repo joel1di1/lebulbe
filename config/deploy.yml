@@ -1,0 +1,55 @@
+# Name of your application. Used to uniquely configure containers.
+service: lebulbe
+
+# Name of the container image.
+image: joel1di1/lebulbe
+
+# Deploy to these servers.
+servers:
+  web:
+    - joel1di1.com
+
+# Enable SSL auto certification via Let's Encrypt and allow for multiple apps on a single web server.
+# Remove this section when using multiple web servers and ensure to pass the
+# correct full version of nginx-prometheus-exporter, etc.
+proxy:
+  ssl: true
+  host: lebulbe.joel1di1.com
+  app_port: 80
+
+# Credentials for your image host.
+registry:
+  username: joel1di1
+  password:
+    - KAMAL_REGISTRY_PASSWORD
+
+# Inject ENV variables into containers (secrets come from .kamal/secrets).
+env:
+  secret:
+    - RAILS_MASTER_KEY
+  clear:
+    SOLID_QUEUE_IN_PUMA: true
+
+# SSH user that Kamal connects as.
+ssh:
+  user: ubuntu
+
+# Persistent storage volume for the SQLite database files.
+volumes:
+  - "lebulbe_storage:/rails/storage"
+
+# Bridge fingerprinted assets, like JS and CSS, between versions to avoid
+# hitting 404s on in-flight requests. Combines all files from new and old
+# version inside the asset_path.
+asset_path: /rails/public/assets
+
+# Configure the image builder.
+builder:
+  arch: amd64
+
+# Use a persistent storage volume for SQLite database files
+aliases:
+  console: app exec --interactive --reuse "bin/rails console"
+  shell: app exec --interactive --reuse "bash"
+  logs: app logs -f
+  dbc: app exec --interactive --reuse "bin/rails dbconsole"

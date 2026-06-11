@@ -482,6 +482,7 @@ DEPENDENCIES
   debug
   devise
   devise-i18n
+  dotenv
   factory_bot_rails
   faker
   faraday
