@@ -2,5 +2,5 @@
   - if creation.avatar.attached?
     = image_tag creation.avatar.variant(resize_to_limit: [ 160, 160 ]), loading: "lazy", class: "mx-auto h-20 w-20 rounded-full object-cover"
   - else
-    div class="mx-auto h-20 w-20 rounded-full bg-gray-100"
+    = image_tag gravatar_url(creation.user), loading: "lazy", class: "mx-auto h-20 w-20 rounded-full object-cover"
   p class="mt-2 truncate text-sm font-medium text-gray-800" = creation.title
