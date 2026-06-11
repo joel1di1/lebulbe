@@ -6,6 +6,8 @@
 div class="mb-6 flex items-center gap-4"
   - if @user.avatar.attached?
     = image_tag @user.avatar.variant(resize_to_limit: [ 160, 160 ]), loading: "lazy", class: "h-16 w-16 rounded-full object-cover"
+  - else
+    = image_tag gravatar_url(@user), loading: "lazy", class: "h-16 w-16 rounded-full object-cover"
   div
     h1 class="text-3xl font-bold text-green-700" = @user.username
     p class="mt-1 text-sm text-gray-500" = t("lebulbe.user_roles.#{@user.role}")

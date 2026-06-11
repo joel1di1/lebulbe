@@ -10,6 +10,11 @@ module ApplicationHelper
     end
   end
 
+  def gravatar_url(user, size: 160)
+    hash = Digest::MD5.hexdigest(user.email.strip.downcase)
+    "https://www.gravatar.com/avatar/#{hash}?s=#{size}&d=identicon"
+  end
+
   def format_duration(seconds)
     return if seconds.blank?
 

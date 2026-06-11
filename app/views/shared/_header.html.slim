@@ -14,7 +14,11 @@ header class="bg-white border-b border-gray-200"
     div class="relative"
       - if user_signed_in?
         details class="relative"
-          summary class="cursor-pointer list-none rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
+          summary class="cursor-pointer list-none flex items-center gap-2 rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
+            - if current_user.avatar.attached?
+              = image_tag current_user.avatar.variant(resize_to_limit: [ 32, 32 ]), class: "h-6 w-6 rounded-full object-cover"
+            - else
+              = image_tag gravatar_url(current_user, size: 32), class: "h-6 w-6 rounded-full object-cover"
             | Mon compte
           div class="absolute right-0 mt-2 w-48 rounded-md border border-gray-200 bg-white py-1 shadow-lg"
             - if current_user.creator? && current_user.creation.present?

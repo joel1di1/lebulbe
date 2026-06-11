@@ -20,6 +20,8 @@ div class="mx-auto max-w-2xl"
             label class="#{label_class} mb-1" Photo de profil
             - if resource.avatar.attached?
               = image_tag resource.avatar.variant(resize_to_limit: [ 160, 160 ]), class: "mb-2 h-16 w-16 rounded-full object-cover"
+            - else
+              = image_tag gravatar_url(resource), class: "mb-2 h-16 w-16 rounded-full object-cover"
             = f.input :avatar, as: :file, label: false, wrapper_html: { class: "mb-0" }, input_html: { class: "block w-full text-sm text-gray-700 file:mr-3 file:rounded-md file:border-0 file:bg-green-700 file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-white hover:file:bg-green-800" }
 
         = f.input :username, required: true, label_html: { class: label_class }, input_html: { class: input_class }
