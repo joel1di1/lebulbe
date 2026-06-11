@@ -23,10 +23,13 @@ div class="mb-6 flex items-center justify-between"
             td class="py-2 pr-4"
               = link_to content.title, edit_creator_space_content_path(content), class: "font-medium text-green-700 hover:underline"
             td class="py-2 pr-4"
-              = t("lebulbe.content_statuses.#{content.status}")
+              - if content.moderated_at?
+                = t("lebulbe.content_statuses.moderated")
+              - else
+                = t("lebulbe.content_statuses.#{content.status}")
             td class="py-2 pr-4" = content.views_count
             td class="py-2 pr-4 text-right whitespace-nowrap"
-              - if content.ready? || content.disabled?
+              - if (content.ready? || content.disabled?) && !content.moderated_at?
                 = button_to "Publier", publish_creator_space_content_path(content), method: :patch, class: "rounded-md border border-green-700 px-3 py-1 text-green-700 hover:bg-green-50"
               - elsif content.published?
                 = button_to "Dépublier", unpublish_creator_space_content_path(content), method: :patch, class: "rounded-md border border-gray-300 px-3 py-1 text-gray-700 hover:bg-gray-50"

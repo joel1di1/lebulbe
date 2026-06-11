@@ -18,7 +18,7 @@ RSpec.describe "PlaylistItems", type: :request do
 
     it "redirects back to the Contenu page when added from the add-to-playlist popup" do
       user = create(:user)
-      content = create(:content, status: "ready")
+      content = published_content
       playlist = create(:playlist, user: user)
       sign_in user
 
@@ -27,6 +27,19 @@ RSpec.describe "PlaylistItems", type: :request do
         headers: { "HTTP_REFERER" => content_path(content.creation.slug, content.slug) }
 
       expect(response).to redirect_to(content_path(content.creation.slug, content.slug))
+    end
+
+    it "returns 404 when adding someone else's unpublished content" do
+      user = create(:user)
+      content = create(:content, status: "ready")
+      playlist = create(:playlist, user: user)
+      sign_in user
+
+      expect {
+        post playlist_playlist_items_path(playlist), params: { playlist_item: { content_id: content.id } }
+      }.not_to change(playlist.playlist_items, :count)
+
+      expect(response).to have_http_status(:not_found)
     end
   end
 

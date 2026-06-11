@@ -120,6 +120,51 @@ RSpec.describe Content, type: :model do
     end
   end
 
+  describe "moderation" do
+    it "refuses to republish a content disabled by moderation" do
+      moderated = published_content
+      moderated.update!(status: "disabled", moderated_at: Time.current)
+
+      moderated.status = "published"
+
+      expect(moderated).not_to be_valid
+      expect(moderated.errors[:status])
+        .to include("ne peut pas être republié : ce contenu a été désactivé par la modération")
+    end
+
+    it "allows republishing when moderated_at is cleared in the same update (admin enable)" do
+      moderated = published_content
+      moderated.update!(status: "disabled", moderated_at: Time.current)
+
+      expect { moderated.update!(status: "published", moderated_at: nil) }.not_to raise_error
+    end
+
+    it "allows republishing a content the creator unpublished himself" do
+      unpublished = published_content
+      unpublished.update!(status: "disabled")
+
+      expect { unpublished.update!(status: "published") }.not_to raise_error
+    end
+  end
+
+  describe ".addable_to_playlists_by" do
+    it "returns published contents for a regular user" do
+      published = published_content
+      create(:content, status: "ready")
+
+      expect(described_class.addable_to_playlists_by(create(:user))).to contain_exactly(published)
+    end
+
+    it "also returns the creator's own ready contents" do
+      published = published_content
+      creation = create(:creation)
+      own_ready = create(:content, creation: creation, status: "ready")
+      create(:content, status: "ready")
+
+      expect(described_class.addable_to_playlists_by(creation.user)).to contain_exactly(published, own_ready)
+    end
+  end
+
   describe "#published_at" do
     it "is set when the content becomes published" do
       content.save!

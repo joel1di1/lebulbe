@@ -24,6 +24,10 @@ module Lebulbe
     config.time_zone = "Europe/Paris"
     config.i18n.default_locale = :fr
     config.i18n.available_locales = [ :fr, :en ]
+
+    # Endpoint d'upload direct navigateur → api.video (delegated upload).
+    # Surchargé en test pour pointer vers un stub local (cf. config/routes.rb).
+    config.x.api_video.upload_url = "https://ws.api.video/upload"
     # config.eager_load_paths << Rails.root.join("extras")
 
     config.generators do |g|

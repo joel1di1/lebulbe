@@ -45,7 +45,7 @@ RSpec.describe "Playlists", type: :request do
 
     it "adds the given content to the newly created playlist and redirects back" do
       user = create(:user)
-      content = create(:content, status: "ready")
+      content = published_content
       sign_in user
 
       post playlists_path,
@@ -55,6 +55,17 @@ RSpec.describe "Playlists", type: :request do
       playlist = user.playlists.find_by(title: "Mes favoris")
       expect(playlist.contents).to contain_exactly(content)
       expect(response).to redirect_to(content_path(content.creation.slug, content.slug))
+    end
+
+    it "ignores a content the user cannot add (someone else's unpublished content)" do
+      user = create(:user)
+      content = create(:content, status: "ready")
+      sign_in user
+
+      post playlists_path, params: { playlist: { title: "Mes favoris" }, content_id: content.id }
+
+      playlist = user.playlists.find_by(title: "Mes favoris")
+      expect(playlist.contents).to be_empty
     end
   end
 

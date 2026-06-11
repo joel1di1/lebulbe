@@ -50,4 +50,8 @@ Rails.application.configure do
 
   # Raise error when a before_action's only/except options reference missing actions.
   config.action_controller.raise_on_missing_callback_actions = true
+
+  # The browser-side uploader posts to a local stub instead of api.video so
+  # system specs can exercise the full upload journey (cf. config/routes.rb).
+  config.x.api_video.upload_url = "/__test__/api_video_upload"
 end

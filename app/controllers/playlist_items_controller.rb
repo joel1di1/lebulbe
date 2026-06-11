@@ -9,7 +9,7 @@ class PlaylistItemsController < ApplicationController
   before_action :set_playlist_item, only: %i[destroy move_up move_down]
 
   def create
-    content = Content.find(params.dig(:playlist_item, :content_id))
+    content = Content.addable_to_playlists_by(current_user).find(params.dig(:playlist_item, :content_id))
     playlist_item = @playlist.playlist_items.build(content: content)
     playlist_item.position = (@playlist.playlist_items.maximum(:position) || -1) + 1
 

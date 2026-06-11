@@ -1,6 +1,39 @@
 require 'rails_helper'
 
 RSpec.describe "Users::Registrations", type: :request do
+  describe "POST /users (sign up)" do
+    it "creates an account with email, username and password" do
+      expect {
+        post user_registration_path, params: {
+          user: {
+            email: "nouvelle@example.com",
+            username: "nouvelle",
+            password: "motdepasse123",
+            password_confirmation: "motdepasse123"
+          }
+        }
+      }.to change(User, :count).by(1)
+
+      expect(response).to redirect_to(root_path)
+      expect(User.last).to have_attributes(email: "nouvelle@example.com", username: "nouvelle", role: "user")
+    end
+
+    it "rejects a sign up without username" do
+      expect {
+        post user_registration_path, params: {
+          user: {
+            email: "nouvelle@example.com",
+            username: "",
+            password: "motdepasse123",
+            password_confirmation: "motdepasse123"
+          }
+        }
+      }.not_to change(User, :count)
+
+      expect(response).to have_http_status(:unprocessable_content)
+    end
+  end
+
   describe "GET /users/edit" do
     it "shows the cancel-my-account button for non-creator accounts" do
       user = create(:user)

@@ -5,7 +5,7 @@ import { Controller } from "@hotwired/stimulus"
 // (cf. SPECIFICATIONS.md §7, M3 upload flow).
 export default class extends Controller {
   static targets = ["input", "progressContainer", "progressBar", "status"]
-  static values = { token: String, videoId: String, callbackUrl: String }
+  static values = { token: String, videoId: String, callbackUrl: String, uploadUrl: String }
 
   upload() {
     const file = this.inputTarget.files[0]
@@ -19,7 +19,7 @@ export default class extends Controller {
     formData.append("file", file)
 
     const xhr = new XMLHttpRequest()
-    xhr.open("POST", `https://ws.api.video/upload?token=${this.tokenValue}&videoId=${this.videoIdValue}`)
+    xhr.open("POST", `${this.uploadUrlValue}?token=${this.tokenValue}&videoId=${this.videoIdValue}`)
 
     xhr.upload.addEventListener("progress", (event) => {
       if (!event.lengthComputable) return
@@ -44,7 +44,7 @@ export default class extends Controller {
   }
 
   notifyServer() {
-    const csrfToken = document.querySelector('meta[name="csrf-token"]').content
+    const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content
 
     fetch(this.callbackUrlValue, {
       method: "PATCH",

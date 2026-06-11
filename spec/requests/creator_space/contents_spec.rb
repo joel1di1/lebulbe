@@ -69,6 +69,24 @@ RSpec.describe "CreatorSpace::Contents", type: :request do
 
       expect(response).to have_http_status(:unprocessable_content)
     end
+
+    it "deletes the remote video when the content cannot be saved after its creation on api.video" do
+      creation = create(:creation)
+      create(:content, api_video_id: "vi-new")
+      sign_in creation.user
+
+      stub_api_video_auth
+      stub_request(:post, "https://ws.api.video/videos")
+        .to_return(status: 201, body: { videoId: "vi-new" }.to_json, headers: { "Content-Type" => "application/json" })
+      delete_stub = stub_request(:delete, "https://ws.api.video/videos/vi-new").to_return(status: 204)
+
+      expect {
+        post "/espace-createur/contenus", params: { content: { title: "Doublon api.video" } }
+      }.not_to change(Content, :count)
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(delete_stub).to have_been_requested
+    end
   end
 
   describe "GET /espace-createur/contenus/:id/edit" do
@@ -116,6 +134,17 @@ RSpec.describe "CreatorSpace::Contents", type: :request do
       expect(response).to have_http_status(:ok)
       expect(content.reload).to be_processing
     end
+
+    it "is idempotent when the browser notifies twice" do
+      creation = create(:creation)
+      content = create(:content, creation: creation, status: "processing")
+      sign_in creation.user
+
+      patch uploaded_creator_space_content_path(content)
+
+      expect(response).to have_http_status(:ok)
+      expect(content.reload).to be_processing
+    end
   end
 
   describe "PATCH /espace-createur/contenus/:id/publish and /unpublish" do
@@ -129,6 +158,20 @@ RSpec.describe "CreatorSpace::Contents", type: :request do
 
       expect(response).to redirect_to(creator_space_contents_path)
       expect(content.reload).to be_published
+    end
+
+    it "refuses to republish a content disabled by moderation" do
+      creation = create(:creation)
+      content = create(:content, creation: creation, status: "ready")
+      content.thematiques << create(:thematique)
+      content.update!(status: "published")
+      content.update!(status: "disabled", moderated_at: Time.current)
+      sign_in creation.user
+
+      patch publish_creator_space_content_path(content)
+
+      expect(response).to redirect_to(creator_space_contents_path)
+      expect(content.reload).to be_disabled
     end
 
     it "refuses to publish a content without thematiques" do

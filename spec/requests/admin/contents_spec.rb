@@ -32,6 +32,7 @@ RSpec.describe "Admin::Contents", type: :request do
       patch disable_admin_content_path(content.id), params: { reason: "Contenu non conforme" }
 
       expect(content.reload.status).to eq("disabled")
+      expect(content.moderated_at).to be_present
       expect(response).to redirect_to(admin_contents_path)
 
       log = AdminActionLog.last
@@ -53,15 +54,16 @@ RSpec.describe "Admin::Contents", type: :request do
   end
 
   describe "PATCH /admin/contents/:id/enable" do
-    it "reactivates a disabled content" do
+    it "reactivates a moderated content and clears the moderation mark" do
       admin = create(:user, :admin)
       content = published_content
-      content.update!(status: "disabled")
+      content.update!(status: "disabled", moderated_at: Time.current)
       sign_in admin
 
       patch enable_admin_content_path(content.id)
 
       expect(content.reload.status).to eq("published")
+      expect(content.moderated_at).to be_nil
       expect(response).to redirect_to(admin_contents_path)
     end
   end

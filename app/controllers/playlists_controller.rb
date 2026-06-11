@@ -59,9 +59,9 @@ class PlaylistsController < ApplicationController
   end
 
   def add_initial_content(playlist)
-    content = Content.find_by(id: params[:content_id])
+    content = Content.addable_to_playlists_by(current_user).find_by(id: params[:content_id])
     return if content.nil?
 
-    playlist.playlist_items.create(content: content, position: 0)
+    playlist.playlist_items.create!(content: content, position: 0)
   end
 end

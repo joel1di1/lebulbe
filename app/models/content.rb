@@ -24,11 +24,24 @@ class Content < ApplicationRecord
 
   enum :status, STATUSES.index_by(&:itself), default: "uploading", validate: true
 
+  scope :published_publicly, -> { where(status: "published") }
+
+  # Contenus qu'un utilisateur peut mettre en playlist : tout contenu publié,
+  # plus ses propres contenus prêts (un créateur prépare ses playlists avant
+  # publication).
+  def self.addable_to_playlists_by(user)
+    creation = user&.creation
+    return published_publicly if creation.nil?
+
+    published_publicly.or(where(creation: creation, status: %w[ready published]))
+  end
+
   validates :title, presence: true
   validates :api_video_id, presence: true, uniqueness: true
   validates :thematiques, presence: true, if: :published?
 
   validate :status_transition_must_be_allowed, if: :status_changed?, on: :update
+  validate :moderated_content_cannot_be_republished, if: -> { status_changed? && published? }
 
   before_save :set_published_at, if: -> { status_changed? && published? }
 
@@ -65,5 +78,12 @@ class Content < ApplicationRecord
 
   def set_published_at
     self.published_at ||= Time.current
+  end
+
+  # Un contenu désactivé par la modération (moderated_at) ne peut être
+  # republié que par un admin (qui efface moderated_at dans la même mise à
+  # jour) — jamais par le créateur via publier/dépublier.
+  def moderated_content_cannot_be_republished
+    errors.add(:status, :moderated) if moderated_at.present?
   end
 end

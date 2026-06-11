@@ -12,6 +12,21 @@ Rails.application.routes.draw do
 
   post "webhooks/api_video", to: "webhooks/api_video#create"
 
+  if Rails.env.test?
+    # Stub local de l'endpoint d'upload api.video, ciblé par le navigateur
+    # dans les system specs (cf. config.x.api_video.upload_url). Le token
+    # "to-fail" simule un échec d'envoi.
+    post "__test__/api_video_upload", to: ->(env) {
+      params = Rack::Request.new(env).params
+
+      if params["token"] == "to-fail"
+        [ 500, { "Content-Type" => "application/json" }, [ "{}" ] ]
+      else
+        [ 201, { "Content-Type" => "application/json" }, [ { videoId: params["videoId"] }.to_json ] ]
+      end
+    }
+  end
+
   get "concept", to: "pages#concept"
   get "evenements", to: "pages#evenements"
   get "mentions-legales", to: "pages#mentions_legales"

@@ -183,6 +183,11 @@ Creation 1──* SocialLink / DonationWidget
 > - Le motif de désactivation d'un contenu n'est pas stocké sur `Content`
 >   (pas de colonne dédiée) : il est conservé dans `AdminActionLog.metadata`
 >   (JSON `{"reason": "..."}`).
+> - La désactivation par un admin pose en revanche `Content.moderated_at` :
+>   tant que ce marqueur est présent, le créateur ne peut pas republier le
+>   contenu (seule la réactivation par un admin l'efface). Sans ce marqueur,
+>   le statut `disabled` correspond à une dépublication volontaire du
+>   créateur, librement réversible.
 > - Les rails de la home acceptent des éléments `Content` (publié) ou
 >   `Playlist` (visibilité publique), réordonnables indépendamment du rail
 >   lui-même (↑/↓ sur les rails et sur leurs éléments).

@@ -5,6 +5,7 @@ h2 = t(".sign_up")
 
   div class="form-inputs"
     = f.input :email, required: true, autofocus: true, input_html: { autocomplete: "email" }
+    = f.input :username, required: true, input_html: { autocomplete: "username" }
     = f.input :password, required: true, hint: (t('devise.shared.minimum_password_length', count: @minimum_password_length) if @minimum_password_length), input_html: { autocomplete: "new-password" }
     = f.input :password_confirmation, required: true, input_html: { autocomplete: "new-password" }
 

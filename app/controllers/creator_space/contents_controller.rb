@@ -28,6 +28,7 @@ module CreatorSpace
       if @content.save
         redirect_to edit_creator_space_content_path(@content), notice: t(".success")
       else
+        delete_remote_video(@content.api_video_id)
         @thematiques = Thematique.order(:name)
         render :new, status: :unprocessable_entity
       end
@@ -48,10 +49,7 @@ module CreatorSpace
     end
 
     def destroy
-      VideoProvider.new.delete_video(@content.api_video_id)
-    rescue VideoProvider::Error => e
-      Rails.logger.error("CreatorSpace::ContentsController#destroy: api.video error for content #{@content.id}: #{e.message}")
-    ensure
+      delete_remote_video(@content.api_video_id)
       @content.destroy
       redirect_to creator_space_contents_path, notice: t(".success")
     end
@@ -60,8 +58,11 @@ module CreatorSpace
     # transitioning the content from `uploading` to `processing`. Also enqueues
     # the polling job as a fallback to the api.video webhook.
     def uploaded
-      @content.update!(status: "processing")
-      PollVideoStatusJob.perform_later
+      if @content.uploading?
+        @content.update!(status: "processing")
+        PollVideoStatusJob.perform_later
+      end
+
       head :ok
     end
 
@@ -86,6 +87,12 @@ module CreatorSpace
 
     def content_params
       params.require(:content).permit(:title, :description, :thumbnail, thematique_ids: [])
+    end
+
+    def delete_remote_video(api_video_id)
+      VideoProvider.new.delete_video(api_video_id)
+    rescue VideoProvider::Error => e
+      Rails.logger.error("#{self.class}##{action_name}: api.video error for video #{api_video_id}: #{e.message}")
     end
   end
 end

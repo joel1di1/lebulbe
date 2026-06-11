@@ -15,7 +15,7 @@ module Admin
         return
       end
 
-      content.update!(status: "disabled")
+      content.update!(status: "disabled", moderated_at: Time.current)
       log_admin_action("content.disabled", target: content, metadata: { reason: reason })
 
       redirect_to admin_contents_path, notice: t(".success")
@@ -23,7 +23,7 @@ module Admin
 
     def enable
       content = Content.find(params[:id])
-      content.update!(status: "published")
+      content.update!(status: "published", moderated_at: nil)
       log_admin_action("content.enabled", target: content)
 
       redirect_to admin_contents_path, notice: t(".success")
