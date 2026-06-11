@@ -7,15 +7,22 @@ image: joel1di1/lebulbe
 # Deploy to these servers.
 servers:
   web:
-    - joel1di1.com
+    - 52.47.185.203
 
-# Enable SSL auto certification via Let's Encrypt and allow for multiple apps on a single web server.
-# Remove this section when using multiple web servers and ensure to pass the
-# correct full version of nginx-prometheus-exporter, etc.
+# nginx serves public HTTP/HTTPS and proxies lebulbe.joel1di1.com to
+# the shared kamal-proxy on localhost:3001. kamal-proxy routes by host.
 proxy:
-  ssl: true
   host: lebulbe.joel1di1.com
   app_port: 80
+  forward_headers: true
+  healthcheck:
+    path: /up
+    timeout: 10
+  run:
+    http_port: 3001
+    https_port: 3443
+    bind_ips:
+      - 127.0.0.1
 
 # Credentials for your image host.
 registry:
