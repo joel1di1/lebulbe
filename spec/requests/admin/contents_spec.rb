@@ -1,13 +1,6 @@
 require 'rails_helper'
 
 RSpec.describe "Admin::Contents", type: :request do
-  def published_content(title: "Vidéo publiée")
-    content = create(:content, status: "ready", title: title)
-    content.thematiques << create(:thematique)
-    content.update!(status: "published")
-    content
-  end
-
   describe "GET /admin/contents" do
     it "requires admin access" do
       user = create(:user)

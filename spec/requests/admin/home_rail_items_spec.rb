@@ -1,13 +1,6 @@
 require 'rails_helper'
 
 RSpec.describe "Admin::HomeRailItems", type: :request do
-  def published_content(title: "Vidéo publiée")
-    content = create(:content, status: "ready", title: title)
-    content.thematiques << create(:thematique)
-    content.update!(status: "published")
-    content
-  end
-
   describe "POST /admin/home_rails/:home_rail_id/home_rail_items" do
     it "adds a content to the rail and logs the action" do
       admin = create(:user, :admin)
