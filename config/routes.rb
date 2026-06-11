@@ -47,6 +47,8 @@ Rails.application.routes.draw do
     resource :dashboard, only: [ :show ], controller: "creator_space/dashboard"
   end
 
+  post "watch_progress", to: "watch_progresses#create", as: :watch_progress
+
   resources :playlists, path: "mes-playlists" do
     resources :playlist_items, only: [ :create, :destroy ], path: "contenus" do
       member do

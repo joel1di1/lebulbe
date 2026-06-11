@@ -1,6 +1,6 @@
 - resume_at = local_assigns.fetch(:resume_at, 0)
 
-div data-controller="player" data-player-video-id-value=content.api_video_id data-player-resume-at-value=resume_at class="relative aspect-video w-full overflow-hidden rounded-lg bg-black"
+div data-controller="player" data-player-video-id-value=content.api_video_id data-player-resume-at-value=resume_at data-player-content-id-value=content.id data-player-watch-progress-url-value=(user_signed_in? ? watch_progress_path : nil) class="relative aspect-video w-full overflow-hidden rounded-lg bg-black"
   button type="button" data-player-target="thumbnail" data-action="player#play" aria-label="Lire la vidéo" class="group absolute inset-0 h-full w-full cursor-pointer"
     - if content.api_video_thumbnail_url.present?
       img src=content.api_video_thumbnail_url alt="" loading="lazy" class="h-full w-full object-cover"
