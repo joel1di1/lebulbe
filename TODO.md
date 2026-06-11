@@ -72,14 +72,14 @@
 
 ## M6 — Backoffice admin
 
-- [ ] Namespace `/admin` + contrôle d'accès (rôle admin)
-- [ ] Gestion des créateurs : promotion d'un utilisateur (création de sa Creation), désactivation
-- [ ] Attribution des rôles user/creator/admin
-- [ ] Modération a posteriori : contenus récemment publiés, désactivation/réactivation avec motif
-- [ ] CRUD thématiques
-- [ ] Gestion des rails de la home (création, ordre, contenu des rails)
-- [ ] Tableau de bord : utilisateurs, contenus publiés, vues totales, derniers contenus
-- [ ] `AdminActionLog` sur toutes les actions sensibles
+- [x] Namespace `/admin` + contrôle d'accès (rôle admin)
+- [x] Gestion des créateurs : promotion d'un utilisateur (création de sa Creation), désactivation
+- [x] Attribution des rôles user/creator/admin
+- [x] Modération a posteriori : contenus récemment publiés, désactivation/réactivation avec motif
+- [x] CRUD thématiques
+- [x] Gestion des rails de la home (création, ordre, contenu des rails)
+- [x] Tableau de bord : utilisateurs, contenus publiés, vues totales, derniers contenus
+- [x] `AdminActionLog` sur toutes les actions sensibles
 
 ## M7 — Finitions & mise en production
 

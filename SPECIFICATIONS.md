@@ -173,6 +173,20 @@ Creation 1──* SocialLink / DonationWidget
 - **Home** : gestion des rails et de leur contenu (mise en avant).
 - Toutes les actions sensibles journalisées (`AdminActionLog`).
 
+> **Implémenté (M6)** — décisions de mise en œuvre :
+> - Pas de colonne dédiée pour la « désactivation » d'un créateur : la
+>   dépromotion (rôle `creator` → `user`/`admin`) dépublie sa Création
+>   (`published_at = nil`), ce qui la masque du site public sans perdre de
+>   données. Une re-promotion republie la Création existante (ou en crée une
+>   si elle n'en avait pas).
+> - Un admin ne peut pas changer son propre rôle (évite le verrouillage).
+> - Le motif de désactivation d'un contenu n'est pas stocké sur `Content`
+>   (pas de colonne dédiée) : il est conservé dans `AdminActionLog.metadata`
+>   (JSON `{"reason": "..."}`).
+> - Les rails de la home acceptent des éléments `Content` (publié) ou
+>   `Playlist` (visibilité publique), réordonnables indépendamment du rail
+>   lui-même (↑/↓ sur les rails et sur leurs éléments).
+
 ## 7. Intégration api.video
 
 - Gem `api.video` Ruby (`api_video`) côté serveur ; clé API en credentials Rails (`Rails.application.credentials.api_video`), environnement **sandbox** en dev/staging, **production** en prod.
