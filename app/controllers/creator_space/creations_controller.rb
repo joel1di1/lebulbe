@@ -17,7 +17,7 @@ module CreatorSpace
         @creation = current_creation
         @social_link = @creation.social_links.build
         @donation_widget = @creation.donation_widgets.build
-        render :edit, status: :unprocessable_entity
+        render :edit, status: :unprocessable_content
       end
     end
 

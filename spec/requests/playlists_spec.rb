@@ -40,7 +40,7 @@ RSpec.describe "Playlists", type: :request do
         post playlists_path, params: { playlist: { title: "" } }
       }.not_to change(user.playlists, :count)
 
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
     end
 
     it "adds the given content to the newly created playlist and redirects back" do

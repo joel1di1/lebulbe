@@ -19,7 +19,7 @@ module CreatorSpace
       if @content.title.blank?
         @content.valid?
         @thematiques = Thematique.order(:name)
-        return render :new, status: :unprocessable_entity
+        return render :new, status: :unprocessable_content
       end
 
       video = VideoProvider.new.create_video(title: @content.title, description: @content.description.presence)
@@ -30,7 +30,7 @@ module CreatorSpace
       else
         delete_remote_video(@content.api_video_id)
         @thematiques = Thematique.order(:name)
-        render :new, status: :unprocessable_entity
+        render :new, status: :unprocessable_content
       end
     end
 
@@ -44,7 +44,7 @@ module CreatorSpace
         redirect_to edit_creator_space_content_path(@content), notice: t(".success")
       else
         @thematiques = Thematique.order(:name)
-        render :edit, status: :unprocessable_entity
+        render :edit, status: :unprocessable_content
       end
     end
 

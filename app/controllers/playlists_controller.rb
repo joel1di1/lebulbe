@@ -20,7 +20,7 @@ class PlaylistsController < ApplicationController
       add_initial_content(@playlist)
       redirect_back fallback_location: playlists_path, notice: t(".success")
     else
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_content
     end
   end
 
@@ -33,7 +33,7 @@ class PlaylistsController < ApplicationController
       redirect_to playlists_path, notice: t(".success")
     else
       @available_contents = available_contents
-      render :edit, status: :unprocessable_entity
+      render :edit, status: :unprocessable_content
     end
   end
 

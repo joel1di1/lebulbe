@@ -8,7 +8,7 @@ class WatchProgressesController < ApplicationController
     if watch_progress.save
       head :ok
     else
-      head :unprocessable_entity
+      head :unprocessable_content
     end
   end
 

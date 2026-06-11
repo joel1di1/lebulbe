@@ -22,7 +22,7 @@ module Admin
         log_admin_action("home_rail.created", target: @home_rail, metadata: { title: @home_rail.title })
         redirect_to admin_home_rails_path, notice: t(".success")
       else
-        render :new, status: :unprocessable_entity
+        render :new, status: :unprocessable_content
       end
     end
 
@@ -38,7 +38,7 @@ module Admin
       else
         @available_contents = Content.published.order(:title)
         @available_playlists = Playlist.visibility_public.order(:title)
-        render :edit, status: :unprocessable_entity
+        render :edit, status: :unprocessable_content
       end
     end
 

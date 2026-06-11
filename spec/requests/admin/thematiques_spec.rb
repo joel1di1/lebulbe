@@ -46,7 +46,7 @@ RSpec.describe "Admin::Thematiques", type: :request do
 
       post admin_thematiques_path, params: { thematique: { name: "Zéro déchet" } }
 
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
     end
   end
 

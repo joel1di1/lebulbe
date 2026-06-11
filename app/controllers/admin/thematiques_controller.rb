@@ -18,7 +18,7 @@ module Admin
         log_admin_action("thematique.created", target: @thematique, metadata: { name: @thematique.name })
         redirect_to admin_thematiques_path, notice: t(".success")
       else
-        render :new, status: :unprocessable_entity
+        render :new, status: :unprocessable_content
       end
     end
 
@@ -30,7 +30,7 @@ module Admin
         log_admin_action("thematique.updated", target: @thematique, metadata: { name: @thematique.name })
         redirect_to admin_thematiques_path, notice: t(".success")
       else
-        render :edit, status: :unprocessable_entity
+        render :edit, status: :unprocessable_content
       end
     end
 
