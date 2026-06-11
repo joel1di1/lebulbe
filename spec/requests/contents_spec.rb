@@ -4,7 +4,7 @@ RSpec.describe "Contents", type: :request do
   describe "GET /c/:creation_slug/:content_slug" do
     it "renders the Contenu page for the current slugs" do
       creation = create(:creation, title: "Un Café Décroissant")
-      content = create(:content, creation: creation, title: "Pourquoi décroître ?")
+      content = published_content(title: "Pourquoi décroître ?", creation: creation)
 
       get "/c/#{creation.slug}/#{content.slug}"
 
@@ -14,7 +14,7 @@ RSpec.describe "Contents", type: :request do
 
     it "redirects permanently when the Création slug has changed" do
       creation = create(:creation, title: "Un Café Décroissant")
-      content = create(:content, creation: creation, title: "Pourquoi décroître ?")
+      content = published_content(title: "Pourquoi décroître ?", creation: creation)
       old_creation_slug = creation.slug
       creation.update!(title: "Le Café Décroissant")
 
@@ -26,16 +26,26 @@ RSpec.describe "Contents", type: :request do
 
     it "returns 404 when the content does not belong to the Création" do
       creation = create(:creation)
-      other_creation_content = create(:content)
+      other_creation_content = published_content
 
       get "/c/#{creation.slug}/#{other_creation_content.slug}"
 
       expect(response).to have_http_status(:not_found)
     end
 
+    it "returns 404 for a non-published content (dépublié ou modéré)" do
+      creation = create(:creation)
+      content = published_content(creation: creation)
+      content.update!(status: "disabled")
+
+      get "/c/#{creation.slug}/#{content.slug}"
+
+      expect(response).to have_http_status(:not_found)
+    end
+
     it "renders sharing options" do
       creation = create(:creation, title: "Un Café Décroissant")
-      content = create(:content, creation: creation, title: "Pourquoi décroître ?")
+      content = published_content(title: "Pourquoi décroître ?", creation: creation)
 
       get "/c/#{creation.slug}/#{content.slug}"
 
@@ -47,7 +57,7 @@ RSpec.describe "Contents", type: :request do
 
     it "shows the add-to-playlist popup to signed-in users only" do
       creation = create(:creation, title: "Un Café Décroissant")
-      content = create(:content, creation: creation, title: "Pourquoi décroître ?")
+      content = published_content(title: "Pourquoi décroître ?", creation: creation)
 
       get "/c/#{creation.slug}/#{content.slug}"
       expect(response.body).not_to include("Ajouter à une playlist")
