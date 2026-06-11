@@ -1,9 +1,42 @@
 - content_for :title, "#{@user.username} — LE BULBE"
 
-h1 class="text-3xl font-bold text-green-700" = @user.username
+- if @user.banner.attached?
+  = image_tag @user.banner.variant(resize_to_limit: [ 1200, 300 ]), loading: "lazy", class: "mb-4 h-40 w-full rounded-lg object-cover sm:h-56"
 
-p class="mt-2 text-sm text-gray-500"
-  = t("lebulbe.user_roles.#{@user.role}")
+div class="mb-6 flex items-center gap-4"
+  - if @user.avatar.attached?
+    = image_tag @user.avatar.variant(resize_to_limit: [ 160, 160 ]), loading: "lazy", class: "h-16 w-16 rounded-full object-cover"
+  div
+    h1 class="text-3xl font-bold text-green-700" = @user.username
+    p class="mt-1 text-sm text-gray-500" = t("lebulbe.user_roles.#{@user.role}")
 
-p class="mt-8 text-sm text-gray-400"
-  | Page Profil — playlists publiques et historique de visionnage à venir.
+- if current_user == @user
+  div class="mb-10 flex flex-wrap gap-2 text-sm font-medium"
+    = link_to "Modifier mon profil", edit_user_registration_path, class: "rounded-md border border-gray-300 px-3 py-1.5 hover:bg-gray-50"
+    = link_to "Mes playlists", playlists_path, class: "rounded-md border border-gray-300 px-3 py-1.5 hover:bg-gray-50"
+
+  - if @in_progress.any?
+    section class="mb-10"
+      h2 class="mb-4 text-lg font-semibold text-gray-800" En cours de lecture
+      div class="flex flex-wrap gap-4"
+        - @in_progress.each do |watch_progress|
+          = render "shared/content_card", content: watch_progress.content, watch_progresses: @watch_progresses
+
+  - if @watch_history.any?
+    section class="mb-10"
+      h2 class="mb-4 text-lg font-semibold text-gray-800" Historique de visionnage
+      div class="flex flex-wrap gap-4"
+        - @watch_history.each do |watch_progress|
+          = render "shared/content_card", content: watch_progress.content, watch_progresses: @watch_progresses
+
+- if @public_playlists.any?
+  - @public_playlists.each do |playlist|
+    - playlist_items = playlist.playlist_items.sort_by(&:position)
+    - if playlist_items.any?
+      section class="mb-10"
+        h2 class="mb-4 text-lg font-semibold text-gray-800" = playlist.title
+        div class="flex flex-wrap gap-4"
+          - playlist_items.each do |playlist_item|
+            = render "shared/content_card", content: playlist_item.content, watch_progresses: @watch_progresses
+- elsif current_user != @user
+  p class="text-gray-500" Aucune playlist publique pour le moment.

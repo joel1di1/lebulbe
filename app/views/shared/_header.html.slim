@@ -20,7 +20,7 @@ header class="bg-white border-b border-gray-200"
             - if current_user.creator? && current_user.creation.present?
               = link_to "Mon espace créateur", creator_space_contents_path, class: "block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
             = link_to "Mes playlists", playlists_path, class: "block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
-            = link_to "Mon profil", edit_user_registration_path, class: "block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
+            = link_to "Mon profil", profile_path(current_user.username), class: "block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
             = button_to "Déconnexion", destroy_user_session_path, method: :delete, class: "block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
       - else
         details class="relative"
