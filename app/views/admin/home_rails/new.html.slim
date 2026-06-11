@@ -1,0 +1,7 @@
+- content_for :title, "Nouveau rail — Administration — LE BULBE"
+
+= render "admin/nav"
+
+h1 class="text-2xl font-bold text-green-700 mb-6" Nouveau rail de la home
+
+= render "form", home_rail: @home_rail, url: admin_home_rails_path

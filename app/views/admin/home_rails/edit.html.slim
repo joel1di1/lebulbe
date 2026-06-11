@@ -1,0 +1,36 @@
+- content_for :title, "Modifier #{@home_rail.title} — Administration — LE BULBE"
+
+= render "admin/nav"
+
+section class="mb-10"
+  h1 class="text-2xl font-bold text-green-700 mb-6" Modifier le rail
+
+  = render "form", home_rail: @home_rail, url: admin_home_rail_path(@home_rail.id)
+
+section
+  h2 class="text-lg font-semibold text-gray-800 mb-4" Contenus du rail
+
+  - if @home_rail.home_rail_items.empty?
+    p class="mb-4 text-gray-500" Ce rail ne contient aucun élément pour le moment.
+  - else
+    ul class="mb-4 divide-y divide-gray-100 rounded-md border border-gray-200"
+      - @home_rail.home_rail_items.order(:position, :id).each do |home_rail_item|
+        li class="flex items-center justify-between gap-4 px-4 py-2 text-sm"
+          span class="font-medium text-gray-800" = "#{home_rail_item.item_type == 'Content' ? 'Contenu' : 'Playlist'} : #{home_rail_item.item.title}"
+          div class="flex items-center gap-1"
+            = button_to "↑", move_up_admin_home_rail_home_rail_item_path(@home_rail.id, home_rail_item), method: :patch, class: "rounded-md border border-gray-300 px-2 py-1 hover:bg-gray-50"
+            = button_to "↓", move_down_admin_home_rail_home_rail_item_path(@home_rail.id, home_rail_item), method: :patch, class: "rounded-md border border-gray-300 px-2 py-1 hover:bg-gray-50"
+            = button_to "Retirer", admin_home_rail_home_rail_item_path(@home_rail.id, home_rail_item), method: :delete, data: { turbo_confirm: "Retirer cet élément du rail ?" }, class: "rounded-md border border-red-300 px-2 py-1 text-red-700 hover:bg-red-50"
+
+  div class="grid gap-4 sm:grid-cols-2"
+    - if @available_contents.any?
+      = simple_form_for HomeRailItem.new, url: admin_home_rail_home_rail_items_path(@home_rail.id) do |f|
+        = f.input :item_id, collection: @available_contents, label_method: :title, value_method: :id, label: "Ajouter un contenu", wrapper_html: { class: "mb-2" }, label_html: { class: "block text-sm font-medium text-gray-700 mb-1" }
+        = f.input :item_type, as: :hidden, input_html: { value: "Content" }
+        = f.button :submit, "Ajouter le contenu", class: "rounded-md bg-green-700 px-4 py-2 text-sm font-medium text-white hover:bg-green-800"
+
+    - if @available_playlists.any?
+      = simple_form_for HomeRailItem.new, url: admin_home_rail_home_rail_items_path(@home_rail.id) do |f|
+        = f.input :item_id, collection: @available_playlists, label_method: :title, value_method: :id, label: "Ajouter une playlist", wrapper_html: { class: "mb-2" }, label_html: { class: "block text-sm font-medium text-gray-700 mb-1" }
+        = f.input :item_type, as: :hidden, input_html: { value: "Playlist" }
+        = f.button :submit, "Ajouter la playlist", class: "rounded-md bg-green-700 px-4 py-2 text-sm font-medium text-white hover:bg-green-800"

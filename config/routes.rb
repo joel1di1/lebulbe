@@ -66,7 +66,7 @@ Rails.application.routes.draw do
 
     resources :thematiques, except: [ :show ]
 
-    resources :home_rails do
+    resources :home_rails, except: [ :show ] do
       member do
         patch :move_up
         patch :move_down

@@ -130,3 +130,16 @@ fr:
         success: "La thématique a été mise à jour."
       destroy:
         success: "La thématique a été supprimée."
+    home_rails:
+      create:
+        success: "Le rail a été créé."
+      update:
+        success: "Le rail a été mis à jour."
+      destroy:
+        success: "Le rail a été supprimé."
+    home_rail_items:
+      create:
+        success: "L'élément a été ajouté au rail."
+        invalid_item: "Veuillez sélectionner un contenu ou une playlist valide."
+      destroy:
+        success: "L'élément a été retiré du rail."
