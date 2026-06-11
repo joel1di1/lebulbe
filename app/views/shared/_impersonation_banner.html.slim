@@ -1,0 +1,7 @@
+- if user_signed_in? && impersonator
+  div class="bg-amber-100 border-b border-amber-300 text-sm text-amber-900"
+    div class="container mx-auto px-5 py-2 flex flex-wrap items-center justify-between gap-3"
+      span
+        ' Vous naviguez en tant que
+        strong = current_user.username
+      = button_to "Revenir à mon compte", impersonation_path, method: :delete, class: "rounded-md border border-amber-400 px-3 py-1 text-xs font-medium hover:bg-amber-200"

@@ -79,6 +79,7 @@
 - [x] CRUD thématiques
 - [x] Gestion des rails de la home (création, ordre, contenu des rails)
 - [x] Tableau de bord : utilisateurs, contenus publiés, vues totales, derniers contenus
+- [x] « Se connecter en tant que » : usurpation d'identité par un admin (bandeau + retour à son compte, journalisée)
 - [x] `AdminActionLog` sur toutes les actions sensibles
 
 ## M7 — Finitions & mise en production

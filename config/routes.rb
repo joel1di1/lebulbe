@@ -69,6 +69,7 @@ Rails.application.routes.draw do
     resources :users, only: [ :index ] do
       member do
         patch :update_role
+        post :impersonate, to: "impersonations#create"
       end
     end
 
@@ -96,6 +97,10 @@ Rails.application.routes.draw do
       end
     end
   end
+
+  # Hors du namespace admin : pendant l'usurpation, current_user n'est plus
+  # admin, mais doit pouvoir revenir à son compte.
+  delete "impersonation", to: "impersonations#destroy", as: :impersonation
 
   post "watch_progress", to: "watch_progresses#create", as: :watch_progress
 

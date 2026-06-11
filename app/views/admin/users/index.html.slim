@@ -31,6 +31,9 @@ div class="overflow-x-auto"
             - if user == current_user
               span class="text-gray-400" —
             - else
-              = form_with url: update_role_admin_user_path(user), method: :patch, class: "flex items-center gap-2" do |f|
-                = f.select :role, User.roles.keys.map { |role| [ t("lebulbe.user_roles.#{role}"), role ] }, { selected: user.role }, class: "rounded-md border border-gray-300 px-2 py-1 text-sm"
-                = f.submit "Mettre à jour", class: "rounded-md border border-gray-300 px-2 py-1 text-xs hover:bg-gray-50"
+              div class="flex items-center gap-2"
+                = form_with url: update_role_admin_user_path(user), method: :patch, class: "flex items-center gap-2" do |f|
+                  = f.select :role, User.roles.keys.map { |role| [ t("lebulbe.user_roles.#{role}"), role ] }, { selected: user.role }, class: "rounded-md border border-gray-300 px-2 py-1 text-sm"
+                  = f.submit "Mettre à jour", class: "rounded-md border border-gray-300 px-2 py-1 text-xs hover:bg-gray-50"
+                - unless user.admin?
+                  = button_to "Se connecter en tant que", impersonate_admin_user_path(user), method: :post, class: "rounded-md border border-gray-300 px-2 py-1 text-xs hover:bg-gray-50 whitespace-nowrap"

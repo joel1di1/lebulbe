@@ -7,7 +7,17 @@ class ApplicationController < ActionController::Base
 
   before_action :configure_permitted_parameters, if: :devise_controller?
 
+  helper_method :impersonator
+
   protected
+
+  # L'admin dont l'identité réelle est conservée pendant un
+  # « Se connecter en tant que » (cf. Admin::ImpersonationsController).
+  def impersonator
+    return nil if session[:impersonator_id].blank?
+
+    @impersonator ||= User.find_by(id: session[:impersonator_id], role: "admin")
+  end
 
   def configure_permitted_parameters
     devise_parameter_sanitizer.permit(:sign_up, keys: %i[username])

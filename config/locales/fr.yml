@@ -103,6 +103,9 @@ fr:
         success: "Le widget de don a été mis à jour."
       destroy:
         success: "Le widget de don a été supprimé."
+  impersonations:
+    destroy:
+      success: "Vous êtes de retour sur votre compte administrateur."
   playlists:
     create:
       success: "La playlist a été créée."
@@ -119,6 +122,10 @@ fr:
     users:
       update_role:
         success: "Le rôle de l'utilisateur a été mis à jour."
+    impersonations:
+      create:
+        success: "Vous naviguez maintenant en tant que %{username}."
+        cannot_impersonate_admin: "Impossible d'emprunter l'identité d'un autre administrateur."
     contents:
       disable:
         success: "Le contenu a été désactivé."

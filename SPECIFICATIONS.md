@@ -188,6 +188,11 @@ Creation 1──* SocialLink / DonationWidget
 >   contenu (seule la réactivation par un admin l'efface). Sans ce marqueur,
 >   le statut `disabled` correspond à une dépublication volontaire du
 >   créateur, librement réversible.
+> - « Se connecter en tant que » : depuis la liste des utilisateurs, un admin
+>   peut emprunter l'identité d'un utilisateur non-admin pour voir le site
+>   comme lui (bandeau permanent + bouton « Revenir à mon compte »).
+>   L'identité réelle reste en session ; début et fin d'usurpation sont
+>   journalisés dans `AdminActionLog`. Impossible d'usurper un autre admin.
 > - Les rails de la home acceptent des éléments `Content` (publié) ou
 >   `Playlist` (visibilité publique), réordonnables indépendamment du rail
 >   lui-même (↑/↓ sur les rails et sur leurs éléments).
