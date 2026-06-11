@@ -11,7 +11,11 @@ class CreationsController < ApplicationController
     @social_links = @creation.social_links.order(:position, :id)
     @donation_widgets = @creation.donation_widgets.order(:position, :id)
     @public_playlists = @creation.user.playlists.visibility_public.includes(playlist_items: :content)
-    @published_contents = @creation.contents.published.order(published_at: :desc) if @public_playlists.empty?
+    # Les contenus publiés hors de toute playlist publique restent visibles,
+    # dans une section « Derniers contenus » sous les playlists (sinon un
+    # contenu publié mais non rangé disparaîtrait de la page).
+    filed_content_ids = @public_playlists.flat_map { |playlist| playlist.playlist_items.map(&:content_id) }
+    @published_contents = @creation.contents.published.where.not(id: filed_content_ids).order(published_at: :desc)
     @watch_progresses = current_user ? current_user.watch_progresses.index_by(&:content_id) : {}
   end
 end

@@ -21,14 +21,13 @@ div style="--creation-primary: #{@creation.primary_color.presence || '#2f6f4f'};
       - @donation_widgets.each do |donation_widget|
         = link_to donation_widget.label, donation_widget.url, target: "_blank", rel: "noopener", class: "rounded-md px-3 py-1.5 text-white", style: "background-color: var(--creation-primary);"
 
+  - has_playlist_contents = @public_playlists.any? { |playlist| playlist.playlist_items.any? }
   - if @public_playlists.size == 1
     - playlist_items = @public_playlists.first.playlist_items.sort_by(&:position)
     - if playlist_items.any?
-      div class="flex flex-wrap gap-4"
+      div class="mb-10 flex flex-wrap gap-4"
         - playlist_items.each do |playlist_item|
           = render "shared/content_card", content: playlist_item.content, watch_progresses: @watch_progresses
-    - else
-      p class="text-gray-500" Aucun contenu publié pour le moment.
   - elsif @public_playlists.any?
     - @public_playlists.each do |playlist|
       - playlist_items = playlist.playlist_items.sort_by(&:position)
@@ -38,10 +37,17 @@ div style="--creation-primary: #{@creation.primary_color.presence || '#2f6f4f'};
           div class="flex flex-wrap gap-4"
             - playlist_items.each do |playlist_item|
               = render "shared/content_card", content: playlist_item.content, watch_progresses: @watch_progresses
-  - else
-    - if @published_contents.any?
+
+  - if @published_contents.any?
+    - if has_playlist_contents
+      section
+        h2 class="mb-4 text-lg font-semibold text-gray-800" Derniers contenus
+        div class="flex flex-wrap gap-4"
+          - @published_contents.each do |content|
+            = render "shared/content_card", content: content, watch_progresses: @watch_progresses
+    - else
       div class="flex flex-wrap gap-4"
         - @published_contents.each do |content|
           = render "shared/content_card", content: content, watch_progresses: @watch_progresses
-    - else
-      p class="text-gray-500" Aucun contenu publié pour le moment.
+  - elsif !has_playlist_contents
+    p class="text-gray-500" Aucun contenu publié pour le moment.

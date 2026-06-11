@@ -83,6 +83,33 @@ RSpec.describe "Creations", type: :request do
       get "/c/#{creation.slug}"
 
       expect(response.body).to include("Pourquoi décroître ?")
+      expect(response.body).not_to include("Derniers contenus")
+    end
+
+    it "shows published contents not filed in any playlist under « Derniers contenus »" do
+      creation = create(:creation, title: "Un Café Décroissant")
+      playlist = create(:playlist, user: creation.user, title: "Ma playlist", visibility: "public")
+      filed = published_content(title: "Contenu rangé", creation: creation)
+      create(:playlist_item, playlist: playlist, content: filed, position: 0)
+      published_content(title: "Contenu hors playlist", creation: creation)
+
+      get "/c/#{creation.slug}"
+
+      expect(response.body).to include("Contenu rangé")
+      expect(response.body).to include("Derniers contenus")
+      expect(response.body).to include("Contenu hors playlist")
+    end
+
+    it "does not repeat playlist contents in « Derniers contenus »" do
+      creation = create(:creation, title: "Un Café Décroissant")
+      playlist = create(:playlist, user: creation.user, title: "Ma playlist", visibility: "public")
+      filed = published_content(title: "Contenu rangé", creation: creation)
+      create(:playlist_item, playlist: playlist, content: filed, position: 0)
+
+      get "/c/#{creation.slug}"
+
+      expect(response.body).not_to include("Derniers contenus")
+      expect(response.body.scan("Contenu rangé").size).to eq(1)
     end
   end
 end
