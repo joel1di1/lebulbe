@@ -36,7 +36,7 @@ module CreatorSpace
 
     def edit
       @thematiques = Thematique.order(:name)
-      @upload_token = VideoProvider.new.create_upload_token(video_id: @content.api_video_id)["token"] if @content.uploading?
+      @upload_token = VideoProvider.new.create_upload_token["token"] if @content.uploading?
     end
 
     def update

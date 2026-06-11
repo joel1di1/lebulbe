@@ -21,17 +21,17 @@ RSpec.describe VideoProvider do
   end
 
   describe "#create_upload_token" do
-    it "creates a delegated upload token scoped to a video" do
+    it "creates a delegated upload token with a time-to-live" do
       stub_api_video_auth
       stub_request(:post, "https://ws.api.video/upload-tokens")
-        .with(body: { videoId: "vi-123" })
+        .with(body: { ttl: 3600 })
         .to_return(
           status: 201,
           body: { token: "to-456" }.to_json,
           headers: { "Content-Type" => "application/json" }
         )
 
-      result = provider.create_upload_token(video_id: "vi-123")
+      result = provider.create_upload_token
 
       expect(result["token"]).to eq("to-456")
     end

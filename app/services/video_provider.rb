@@ -20,10 +20,12 @@ class VideoProvider
     request(:post, "/videos", body: { title: title, description: description }.compact)
   end
 
-  # Creates a delegated upload token, optionally tied to an existing video, so
-  # that the browser can upload directly to api.video without exposing our API key.
-  def create_upload_token(video_id: nil)
-    request(:post, "/upload-tokens", body: { videoId: video_id }.compact)
+  # Creates a delegated upload token so that the browser can upload directly
+  # to api.video without exposing our API key. The token is not tied to a
+  # video: the upload itself carries the `videoId` as a multipart field
+  # (the production /upload-tokens endpoint rejects any attribute but `ttl`).
+  def create_upload_token(ttl: 3600)
+    request(:post, "/upload-tokens", body: { ttl: ttl })
   end
 
   # Returns the api.video video resource (assets, thumbnail…) merged with its

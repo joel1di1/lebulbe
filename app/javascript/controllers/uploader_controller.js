@@ -15,11 +15,14 @@ export default class extends Controller {
     this.progressContainerTarget.classList.remove("hidden")
     this.statusTarget.textContent = "Envoi en cours…"
 
+    // Le videoId se transmet dans le corps multipart (l'API de production
+    // n'associe pas l'upload à la vidéo via la query string).
     const formData = new FormData()
     formData.append("file", file)
+    formData.append("videoId", this.videoIdValue)
 
     const xhr = new XMLHttpRequest()
-    xhr.open("POST", `${this.uploadUrlValue}?token=${this.tokenValue}&videoId=${this.videoIdValue}`)
+    xhr.open("POST", `${this.uploadUrlValue}?token=${this.tokenValue}`)
 
     xhr.upload.addEventListener("progress", (event) => {
       if (!event.lengthComputable) return
