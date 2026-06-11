@@ -1,13 +1,18 @@
-h2 = t(".resend_unlock_instructions")
+- input_class = "mt-1 block w-full rounded-md border border-gray-300 px-3 py-1.5 text-sm text-gray-900 placeholder:text-gray-400 focus:border-green-600 focus:outline-none focus:ring-1 focus:ring-green-600"
+- label_class = "block text-sm font-medium text-gray-700"
 
-= simple_form_for(resource, as: resource_name, url: unlock_path(resource_name), html: { method: :post }) do |f|
-  = f.error_notification
-  = f.full_error :unlock_token
+div class="mx-auto max-w-md"
+  h2 class="mb-6 text-center text-2xl font-bold text-gray-900" = t(".resend_unlock_instructions")
 
-  div class="form-inputs"
-    = f.input :email, required: true, autofocus: true, input_html: { autocomplete: "email" }
+  div class="rounded-lg border border-gray-200 bg-white px-6 py-8 shadow-sm sm:px-10"
+    = simple_form_for(resource, as: resource_name, url: unlock_path(resource_name), html: { method: :post }) do |f|
+      = f.error_notification class: "mb-4 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+      = f.full_error :unlock_token, class: "mb-4 block text-sm text-red-600"
 
-  div class="form-actions"
-    = f.button :submit, t(".resend_unlock_instructions")
+      div class="space-y-4"
+        = f.input :email, required: true, autofocus: true, label_html: { class: label_class }, input_html: { class: input_class, autocomplete: "email" }
 
-= render "devise/shared/links"
+      div class="mt-6"
+        = f.button :submit, t(".resend_unlock_instructions"), class: "flex w-full justify-center rounded-md bg-green-700 px-3 py-2 text-sm font-semibold text-white hover:bg-green-800"
+
+  = render "devise/shared/links"

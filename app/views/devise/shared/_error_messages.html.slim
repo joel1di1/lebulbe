@@ -1,7 +1,7 @@
 - if resource.errors.any?
-  div id="error_explanation" data-turbo-temporary="true"
-    h2
+  div id="error_explanation" data-turbo-temporary="true" class="mb-4 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+    p class="font-medium"
       = I18n.t("errors.messages.not_saved", count: resource.errors.count, resource: devise_i18n_fix_model_name_case(resource.model_name.human, i18n_key: 'errors.messages.not_saved'))
-    ul
+    ul class="mt-1 list-disc space-y-0.5 pl-5"
       - resource.errors.full_messages.each do |message|
         li = message

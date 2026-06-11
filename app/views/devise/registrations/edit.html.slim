@@ -1,43 +1,49 @@
-h2 = t(".title", resource: devise_i18n_fix_model_name_case(resource.model_name.human, i18n_key: "registrations.edit.title"))
+- input_class = "mt-1 block w-full rounded-md border border-gray-300 px-3 py-1.5 text-sm text-gray-900 placeholder:text-gray-400 focus:border-green-600 focus:outline-none focus:ring-1 focus:ring-green-600"
+- label_class = "block text-sm font-medium text-gray-700"
+- hint_class = "mt-1 block text-xs text-gray-500"
 
-= simple_form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put, multipart: true }) do |f|
-  = f.error_notification
+div class="mx-auto max-w-2xl"
+  h2 class="mb-6 text-center text-2xl font-bold text-gray-900" = t(".title", resource: devise_i18n_fix_model_name_case(resource.model_name.human, i18n_key: "registrations.edit.title"))
 
-  div class="form-inputs"
-    div class="grid gap-4 sm:grid-cols-2 mb-4"
-      div
-        label class="block text-sm font-medium text-gray-700 mb-1" Image de bannière
-        - if resource.banner.attached?
-          = image_tag resource.banner.variant(resize_to_limit: [ 1200, 300 ]), class: "mb-2 h-16 w-full rounded-md object-cover"
-        = f.input :banner, as: :file, label: false, wrapper_html: { class: "mb-0" }
-      div
-        label class="block text-sm font-medium text-gray-700 mb-1" Photo de profil
-        - if resource.avatar.attached?
-          = image_tag resource.avatar.variant(resize_to_limit: [ 160, 160 ]), class: "mb-2 h-16 w-16 rounded-full object-cover"
-        = f.input :avatar, as: :file, label: false, wrapper_html: { class: "mb-0" }
+  div class="rounded-lg border border-gray-200 bg-white px-6 py-8 shadow-sm sm:px-10"
+    = simple_form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put, multipart: true }) do |f|
+      = f.error_notification class: "mb-4 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
 
-    = f.input :username, required: true
+      div class="space-y-4"
+        div class="grid gap-4 sm:grid-cols-2"
+          div
+            label class="#{label_class} mb-1" Image de bannière
+            - if resource.banner.attached?
+              = image_tag resource.banner.variant(resize_to_limit: [ 1200, 300 ]), class: "mb-2 h-16 w-full rounded-md object-cover"
+            = f.input :banner, as: :file, label: false, wrapper_html: { class: "mb-0" }, input_html: { class: "block w-full text-sm text-gray-700 file:mr-3 file:rounded-md file:border-0 file:bg-green-700 file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-white hover:file:bg-green-800" }
+          div
+            label class="#{label_class} mb-1" Photo de profil
+            - if resource.avatar.attached?
+              = image_tag resource.avatar.variant(resize_to_limit: [ 160, 160 ]), class: "mb-2 h-16 w-16 rounded-full object-cover"
+            = f.input :avatar, as: :file, label: false, wrapper_html: { class: "mb-0" }, input_html: { class: "block w-full text-sm text-gray-700 file:mr-3 file:rounded-md file:border-0 file:bg-green-700 file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-white hover:file:bg-green-800" }
 
-    = f.input :email, required: true
+        = f.input :username, required: true, label_html: { class: label_class }, input_html: { class: input_class }
 
-    - if devise_mapping.confirmable? && resource.pending_reconfirmation?
-      p = t(".currently_waiting_confirmation_for_email", email: resource.unconfirmed_email)
+        = f.input :email, required: true, label_html: { class: label_class }, input_html: { class: input_class, autocomplete: "email" }
 
-    = f.input :password, hint: t(".leave_blank_if_you_don_t_want_to_change_it"), required: false, input_html: { autocomplete: "new-password" }
-    = f.input :password_confirmation, required: false, input_html: { autocomplete: "new-password" }
-    = f.input :current_password, hint: t(".we_need_your_current_password_to_confirm_your_changes"), required: true, input_html: { autocomplete: "current-password" }
+        - if devise_mapping.confirmable? && resource.pending_reconfirmation?
+          p class="text-sm text-gray-500" = t(".currently_waiting_confirmation_for_email", email: resource.unconfirmed_email)
 
-  div class="form-actions"
-    = f.button :submit, t(".update")
+        = f.input :password, hint: t(".leave_blank_if_you_don_t_want_to_change_it"), required: false, label_html: { class: label_class }, hint_html: { class: hint_class }, input_html: { class: input_class, autocomplete: "new-password" }
+        = f.input :password_confirmation, required: false, label_html: { class: label_class }, input_html: { class: input_class, autocomplete: "new-password" }
+        = f.input :current_password, hint: t(".we_need_your_current_password_to_confirm_your_changes"), required: true, label_html: { class: label_class }, hint_html: { class: hint_class }, input_html: { class: input_class, autocomplete: "current-password" }
 
-h3 = t(".cancel_my_account")
+      div class="mt-6"
+        = f.button :submit, t(".update"), class: "flex w-full justify-center rounded-md bg-green-700 px-3 py-2 text-sm font-semibold text-white hover:bg-green-800"
 
-- if resource.creator?
-  p = t("lebulbe.account_deletion.creator_blocked")
-- else
-  div
-    = t(".unhappy")
-    '
-    = button_to t(".cancel_my_account"), registration_path(resource_name), data: { confirm: t(".are_you_sure"), turbo_confirm: t(".are_you_sure") }, method: :delete
+  div class="mt-8 rounded-lg border border-gray-200 bg-white px-6 py-8 shadow-sm sm:px-10"
+    h3 class="mb-4 text-lg font-semibold text-gray-900" = t(".cancel_my_account")
 
-= link_to t("devise.shared.links.back"), :back
+    - if resource.creator?
+      p class="text-sm text-gray-600" = t("lebulbe.account_deletion.creator_blocked")
+    - else
+      p class="mb-4 text-sm text-gray-600" = t(".unhappy")
+      = button_to t(".cancel_my_account"), registration_path(resource_name), data: { confirm: t(".are_you_sure"), turbo_confirm: t(".are_you_sure") }, method: :delete, class: "rounded-md border border-red-300 bg-white px-3 py-2 text-sm font-semibold text-red-700 hover:bg-red-50"
+
+  div class="mt-6 text-center text-sm"
+    = link_to t("devise.shared.links.back"), :back, class: "font-semibold text-green-700 hover:underline"

@@ -1,12 +1,18 @@
-h2 = t(".sign_in")
+- input_class = "mt-1 block w-full rounded-md border border-gray-300 px-3 py-1.5 text-sm text-gray-900 placeholder:text-gray-400 focus:border-green-600 focus:outline-none focus:ring-1 focus:ring-green-600"
+- label_class = "block text-sm font-medium text-gray-700"
 
-= simple_form_for(resource, as: resource_name, url: session_path(resource_name)) do |f|
-  div class="form-inputs"
-    = f.input :email, required: false, autofocus: true, input_html: { autocomplete: "email" }
-    = f.input :password, required: false, input_html: { autocomplete: "current-password" }
-    = f.input :remember_me, as: :boolean if devise_mapping.rememberable?
+div class="mx-auto max-w-md"
+  h2 class="mb-6 text-center text-2xl font-bold text-gray-900" = t(".sign_in")
 
-  div class="form-actions"
-    = f.button :submit, t(".sign_in")
+  div class="rounded-lg border border-gray-200 bg-white px-6 py-8 shadow-sm sm:px-10"
+    = simple_form_for(resource, as: resource_name, url: session_path(resource_name)) do |f|
+      div class="space-y-4"
+        = f.input :email, required: false, autofocus: true, label_html: { class: label_class }, input_html: { class: input_class, autocomplete: "email" }
+        = f.input :password, required: false, label_html: { class: label_class }, input_html: { class: input_class, autocomplete: "current-password" }
+        - if devise_mapping.rememberable?
+          = f.input :remember_me, as: :boolean, wrapper_html: { class: "flex items-center" }, label_html: { class: "flex items-center gap-2 text-sm text-gray-700" }, input_html: { class: "h-4 w-4 rounded border-gray-300 accent-green-600 focus:ring-green-600" }
 
-= render "devise/shared/links"
+      div class="mt-6"
+        = f.button :submit, t(".sign_in"), class: "flex w-full justify-center rounded-md bg-green-700 px-3 py-2 text-sm font-semibold text-white hover:bg-green-800"
+
+  = render "devise/shared/links"
