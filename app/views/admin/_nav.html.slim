@@ -1,0 +1,6 @@
+nav class="mb-6 flex flex-wrap gap-2 text-sm font-medium"
+  = link_to "Tableau de bord", admin_dashboard_path, class: "rounded-md border border-gray-300 px-3 py-1.5 hover:bg-gray-50 #{'bg-green-700 text-white border-green-700' if current_page?(admin_dashboard_path)}"
+  = link_to "Utilisateurs", admin_users_path, class: "rounded-md border border-gray-300 px-3 py-1.5 hover:bg-gray-50 #{'bg-green-700 text-white border-green-700' if current_page?(admin_users_path)}"
+  = link_to "Contenus", admin_contents_path, class: "rounded-md border border-gray-300 px-3 py-1.5 hover:bg-gray-50 #{'bg-green-700 text-white border-green-700' if current_page?(admin_contents_path)}"
+  = link_to "Thématiques", admin_thematiques_path, class: "rounded-md border border-gray-300 px-3 py-1.5 hover:bg-gray-50 #{'bg-green-700 text-white border-green-700' if current_page?(admin_thematiques_path)}"
+  = link_to "Rails de la home", admin_home_rails_path, class: "rounded-md border border-gray-300 px-3 py-1.5 hover:bg-gray-50 #{'bg-green-700 text-white border-green-700' if current_page?(admin_home_rails_path)}"

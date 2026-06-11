@@ -1,0 +1,7 @@
+- content_for :title, "Nouvelle thématique — Administration — LE BULBE"
+
+= render "admin/nav"
+
+h1 class="text-2xl font-bold text-green-700 mb-6" Nouvelle thématique
+
+= render "form", thematique: @thematique, url: admin_thematiques_path

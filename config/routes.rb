@@ -47,6 +47,41 @@ Rails.application.routes.draw do
     resource :dashboard, only: [ :show ], controller: "creator_space/dashboard"
   end
 
+  namespace :admin do
+    root to: "dashboard#show"
+    resource :dashboard, only: [ :show ]
+
+    resources :users, only: [ :index ] do
+      member do
+        patch :update_role
+      end
+    end
+
+    resources :contents, only: [ :index ] do
+      member do
+        patch :disable
+        patch :enable
+      end
+    end
+
+    resources :thematiques, except: [ :show ]
+
+    resources :home_rails do
+      member do
+        patch :move_up
+        patch :move_down
+        patch :toggle_published
+      end
+
+      resources :home_rail_items, only: [ :create, :destroy ] do
+        member do
+          patch :move_up
+          patch :move_down
+        end
+      end
+    end
+  end
+
   post "watch_progress", to: "watch_progresses#create", as: :watch_progress
 
   resources :playlists, path: "mes-playlists" do

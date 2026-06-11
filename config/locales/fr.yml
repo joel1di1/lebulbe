@@ -6,6 +6,11 @@ fr:
       admin: "Administrateur"
     creator_space:
       access_denied: "Cette section est réservée aux créateurs."
+    admin:
+      access_denied: "Cette section est réservée aux administrateurs."
+      users:
+        cannot_change_own_role: "Vous ne pouvez pas modifier votre propre rôle."
+        invalid_role: "Rôle invalide."
     content_statuses:
       uploading: "En attente d'envoi"
       processing: "En cours de traitement"
@@ -108,3 +113,20 @@ fr:
       success: "Le contenu a été ajouté à la playlist."
     destroy:
       success: "Le contenu a été retiré de la playlist."
+  admin:
+    users:
+      update_role:
+        success: "Le rôle de l'utilisateur a été mis à jour."
+    contents:
+      disable:
+        success: "Le contenu a été désactivé."
+        reason_required: "Veuillez indiquer un motif de désactivation."
+      enable:
+        success: "Le contenu a été réactivé."
+    thematiques:
+      create:
+        success: "La thématique a été créée."
+      update:
+        success: "La thématique a été mise à jour."
+      destroy:
+        success: "La thématique a été supprimée."
