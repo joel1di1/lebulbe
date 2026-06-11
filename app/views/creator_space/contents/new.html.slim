@@ -7,7 +7,12 @@ h1 class="text-2xl font-bold text-green-700 mb-6" Ajouter un contenu
 = simple_form_for @content, url: creator_space_contents_path do |f|
   = f.error_notification
 
-  = render "metadata_fields", f: f, thematiques: @thematiques
+  div class="border-b border-gray-900/10 pb-8"
+    h2 class="text-base/7 font-semibold text-gray-900" Informations du contenu
+    p class="mt-1 text-sm/6 text-gray-600" Ces informations seront affichées publiquement une fois le contenu publié.
 
-  div class="mt-4"
-    = f.button :submit, "Continuer vers l'envoi de la vidéo", class: "rounded-md bg-green-700 px-4 py-2 text-sm font-medium text-white hover:bg-green-800"
+    div class="mt-8"
+      = render "metadata_fields", f: f, thematiques: @thematiques
+
+  div class="mt-6 flex items-center justify-end gap-x-4"
+    = f.button :submit, "Continuer vers l'envoi de la vidéo", class: "rounded-md bg-green-700 px-3 py-2 text-sm font-semibold text-white shadow-xs hover:bg-green-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600"
