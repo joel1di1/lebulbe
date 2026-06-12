@@ -15,15 +15,4 @@ export default class extends Controller {
 
     window.open(shareUrl.toString(), "_blank", "noopener")
   }
-
-  async copyLink() {
-    await navigator.clipboard.writeText(this.urlValue)
-
-    const button = this.element.querySelector("[data-share-target='copyLabel']")
-    if (!button) return
-
-    const original = button.textContent
-    button.textContent = "Lien copié !"
-    setTimeout(() => { button.textContent = original }, 2000)
-  }
 }
