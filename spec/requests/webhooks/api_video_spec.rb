@@ -1,7 +1,15 @@
 require 'rails_helper'
 
 RSpec.describe "Webhooks::ApiVideo", type: :request do
-  let(:secret) { Rails.application.credentials.dig(:api_video, :webhook_signature_secret) }
+  # Stubbed rather than read from the encrypted credentials: CI does not have
+  # the master key, so the real credentials are not available there.
+  let(:secret) { "test-webhook-signature-secret" }
+
+  before do
+    allow(Rails.application.credentials).to receive(:dig).and_call_original
+    allow(Rails.application.credentials)
+      .to receive(:dig).with(:api_video, :webhook_signature_secret).and_return(secret)
+  end
 
   def signed_post(body)
     raw_body = body.to_json
