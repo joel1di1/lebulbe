@@ -18,12 +18,18 @@ module Webhooks
     private
 
     def valid_signature?
-      secret = Rails.application.credentials.dig(:api_video, :webhook_signature_secret)
+      secret = Rails.application.credentials.dig(:api_video, signature_secret_key)
       signature = request.headers["X-Api-Video-Signature"]
       return false if secret.blank? || signature.blank?
 
       expected_signature = OpenSSL::HMAC.hexdigest("SHA256", secret, request.raw_post)
       ActiveSupport::SecurityUtils.secure_compare(expected_signature, signature)
+    end
+
+    # The DEV webhook (ngrok) and the production webhook are distinct
+    # api.video resources, each with its own signature secret.
+    def signature_secret_key
+      Rails.env.development? ? :dev_webhook_signature_secret : :webhook_signature_secret
     end
 
     def payload

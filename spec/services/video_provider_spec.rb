@@ -73,6 +73,59 @@ RSpec.describe VideoProvider do
     end
   end
 
+  describe "#list_webhooks" do
+    it "returns the webhooks registered on the account" do
+      stub_api_video_auth
+      stub_request(:get, "https://ws.api.video/webhooks")
+        .to_return(
+          status: 200,
+          body: { data: [ { webhookId: "webhook_1", url: "https://example.com/webhooks/api_video" } ] }.to_json,
+          headers: { "Content-Type" => "application/json" }
+        )
+
+      result = provider.list_webhooks
+
+      expect(result).to contain_exactly(a_hash_including("webhookId" => "webhook_1"))
+    end
+  end
+
+  describe "#create_webhook" do
+    it "registers a webhook and returns its signature secret" do
+      stub_api_video_auth
+      stub_request(:post, "https://ws.api.video/webhooks")
+        .with(body: { url: "https://example.com/webhooks/api_video", events: [ "video.encoding.quality.completed" ] })
+        .to_return(
+          status: 201,
+          body: { webhookId: "webhook_1", signatureSecret: "sig_sec_123" }.to_json,
+          headers: { "Content-Type" => "application/json" }
+        )
+
+      result = provider.create_webhook(
+        url: "https://example.com/webhooks/api_video",
+        events: [ "video.encoding.quality.completed" ]
+      )
+
+      expect(result["signatureSecret"]).to eq("sig_sec_123")
+    end
+  end
+
+  describe "#update_webhook" do
+    it "re-points the webhook at a new URL" do
+      stub_api_video_auth
+      stub_request(:patch, "https://ws.api.video/webhooks/webhook_1")
+        .with(body: { url: "https://new.example.com/webhooks/api_video" })
+        .to_return(
+          status: 200,
+          body: { webhookId: "webhook_1", url: "https://new.example.com/webhooks/api_video" }.to_json,
+          headers: { "Content-Type" => "application/json" }
+        )
+
+      result = provider.update_webhook("webhook_1", url: "https://new.example.com/webhooks/api_video")
+
+      expect(result["url"]).to eq("https://new.example.com/webhooks/api_video")
+    end
+  end
+
   describe "authentication" do
     it "raises when the API key is rejected" do
       stub_request(:post, "https://ws.api.video/auth/api-key").to_return(status: 401, body: "{}")

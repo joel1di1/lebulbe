@@ -46,6 +46,23 @@ class VideoProvider
     true
   end
 
+  # Lists the webhooks registered on the api.video account.
+  def list_webhooks
+    request(:get, "/webhooks").fetch("data")
+  end
+
+  # Registers a webhook. Returns the webhook resource, including the
+  # `signatureSecret` used to verify incoming notifications.
+  def create_webhook(url:, events:)
+    request(:post, "/webhooks", body: { url: url, events: events })
+  end
+
+  # Re-points an existing webhook at a new URL (used to follow the ngrok
+  # tunnel of the DEV webhook, whose URL changes on each restart).
+  def update_webhook(webhook_id, url:)
+    request(:patch, "/webhooks/#{webhook_id}", body: { url: url })
+  end
+
   private
 
   def request(method, path, body: nil)
