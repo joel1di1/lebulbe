@@ -86,15 +86,16 @@
 
 - [ ] Pages RGPD/légales finalisées
 - [ ] Revue sobriété : poids des pages, lazy-loading, variants images, JS minimal
-- [ ] Config Kamal + déploiement VPS OVHcloud stockage Active Storage, sauvegardes)
-- [ ] Passage api.video en plan production + webhook en HTTPS public
+- [x] Config Kamal + déploiement VPS OVHcloud (stockage Active Storage, sauvegardes)
+- [x] Passage api.video en plan production (fait le 11/06/2026)
+- [x] Webhook api.video en HTTPS public 
 - [ ] Documentation d'exploitation (déploiement, credentials, webhook, sauvegardes/restauration)
 - [ ] Recette complète des 4 parcours : visiteur, utilisateur, créateur, admin
 
-## À fournir par le porteur de projet (non bloquant)
+## À fournir plus tard (non bloquant)
 
 - [ ] URLs exactes des réseaux sociaux Le Bulbe (pied de page)
-- [ ] Nom de domaine définitif
-- [ ] Compte sandbox api.video : remplacer les placeholders `api_video.api_key` et `api_video.webhook_signature_secret` dans les credentials Rails par les vraies valeurs (clé API + secret du webhook créé sur le compte sandbox, événements d'encodage)
-- [ ] Plan api.video de production
+- [x] Nom de domaine définitif
+- [x] Compte api.video : vraies valeurs `api_video.api_key` et `api_video.webhook_signature_secret` dans les credentials Rails
+- [x] Plan api.video de production (gratuit, depuis le 11/06/2026)
 - [ ] Charte graphique définitive (remplace le thème sobre provisoire)
