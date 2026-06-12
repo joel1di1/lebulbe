@@ -32,4 +32,16 @@ RSpec.describe "Admin::Dashboard", type: :request do
       expect(response.body).to include("Tableau de bord")
     end
   end
+
+  describe "GET /admin/dashboard" do
+    it "shows the dashboard stats to admins" do
+      admin = create(:user, :admin)
+      sign_in admin
+
+      get admin_dashboard_path
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include("Tableau de bord")
+    end
+  end
 end

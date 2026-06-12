@@ -64,7 +64,7 @@ Rails.application.routes.draw do
 
   namespace :admin do
     root to: "dashboard#show"
-    resource :dashboard, only: [ :show ]
+    resource :dashboard, only: [ :show ], controller: "dashboard"
 
     resources :users, only: [ :index ] do
       member do

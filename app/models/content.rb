@@ -21,6 +21,7 @@ class Content < ApplicationRecord
   has_many :playlists, through: :playlist_items
   has_many :watch_progresses, dependent: :destroy
   has_many :content_views, dependent: :destroy
+  has_many :home_rail_items, as: :item, dependent: :destroy
 
   enum :status, STATUSES.index_by(&:itself), default: "uploading", validate: true
 

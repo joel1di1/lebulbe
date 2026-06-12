@@ -23,6 +23,21 @@ RSpec.describe "Admin::HomeRails", type: :request do
     end
   end
 
+  describe "GET /admin/home_rails/:id/edit" do
+    it "ignores home rail items whose target was deleted" do
+      admin = create(:user, :admin)
+      home_rail = create(:home_rail, title: "Nouveautés")
+      content = create(:content)
+      create(:home_rail_item, home_rail: home_rail, item: content)
+      content.delete # simulate a legacy orphaned item (target deleted without cleanup)
+      sign_in admin
+
+      get edit_admin_home_rail_path(home_rail.id)
+
+      expect(response).to have_http_status(:ok)
+    end
+  end
+
   describe "POST /admin/home_rails" do
     it "creates a home rail and logs the action" do
       admin = create(:user, :admin)
