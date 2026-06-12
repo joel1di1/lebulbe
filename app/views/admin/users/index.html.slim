@@ -8,6 +8,7 @@ div class="overflow-x-auto"
   table class="w-full text-left text-sm"
     thead
       tr class="border-b border-gray-200 text-gray-500"
+        th class="py-2 pr-4 font-medium"
         th class="py-2 pr-4 font-medium" Identifiant
         th class="py-2 pr-4 font-medium" E-mail
         th class="py-2 pr-4 font-medium" Rôle
@@ -16,6 +17,8 @@ div class="overflow-x-auto"
     tbody
       - @users.each do |user|
         tr class="border-b border-gray-100"
+          td class="py-2 pr-4"
+            = image_tag gravatar_url(user, size: 32), class: "h-6 w-6 rounded-full object-cover"
           td class="py-2 pr-4"
             = link_to user.username, profile_path(user.username), class: "font-medium text-green-700 hover:underline"
           td class="py-2 pr-4" = user.email
